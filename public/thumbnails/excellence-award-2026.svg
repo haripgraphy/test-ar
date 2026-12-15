@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <defs>
+    <radialGradient id="bg1" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EFEFE9"/>
+    </radialGradient>
+    <linearGradient id="gold1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E7C97E"/>
+      <stop offset="50%" stop-color="#C99B3B"/>
+      <stop offset="100%" stop-color="#9A7222"/>
+    </linearGradient>
+    <linearGradient id="glass1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#B9D7F5" stop-opacity="0.45"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg1)"/>
+  <ellipse cx="320" cy="406" rx="115" ry="18" fill="#202124" fill-opacity="0.10"/>
+  <path d="M236 376L404 376L396 404L244 404Z" fill="#202124"/>
+  <path d="M254 352L386 352L394 376L246 376Z" fill="#32353B"/>
+  <rect x="278" y="383" width="84" height="12" rx="1.5" fill="url(#gold1)"/>
+  <path d="M266 336L374 336L382 352L258 352Z" fill="url(#gold1)"/>
+  <path d="M288 158L308 158L302 336L276 336Z" fill="url(#gold1)"/>
+  <path d="M332 140L352 140L364 336L338 336Z" fill="url(#gold1)"/>
+  <path d="M300 144L340 144L344 336L296 336Z" fill="url(#glass1)" stroke="#9CC2E8" stroke-width="1.5"/>
+  <circle cx="320" cy="118" r="46" stroke="url(#gold1)" stroke-width="14"/>
+  <polygon points="320,94 338,118 320,142 302,118" fill="url(#glass1)" stroke="#3478F6" stroke-opacity="0.45" stroke-width="1.5"/>
+</svg>

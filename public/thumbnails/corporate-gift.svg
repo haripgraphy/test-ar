@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <defs>
+    <radialGradient id="bg3" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EFEFE8"/>
+    </radialGradient>
+    <linearGradient id="brass3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E6C67A"/>
+      <stop offset="100%" stop-color="#A88232"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg3)"/>
+  <ellipse cx="320" cy="368" rx="124" ry="20" fill="#202124" fill-opacity="0.11"/>
+  <polygon points="210,320 320,362 430,320 320,278" fill="#5B3922"/>
+  <polygon points="210,320 320,362 320,334 210,292" fill="#462B19"/>
+  <polygon points="430,320 320,362 320,334 430,292" fill="#6F472B"/>
+  <polygon points="236,274 308,304 308,200 236,170" fill="#5A3821"/>
+  <polygon points="308,304 366,278 366,176 308,200" fill="#70482C"/>
+  <polygon points="236,170 308,200 366,176 294,146" fill="#825636"/>
+  <polygon points="312,316 392,286 392,206 312,236" fill="url(#brass3)"/>
+  <polygon points="266,236 312,254 312,236 266,218" fill="#B58E3B"/>
+  <polygon points="282,148 320,164 358,148 320,132" fill="url(#brass3)"/>
+  <polygon points="282,148 320,164 320,196 282,180" fill="#C49A42"/>
+</svg>

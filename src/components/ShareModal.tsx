@@ -1,0 +1,216 @@
+import { useEffect, useState } from 'react';
+import QRCode from 'qrcode';
+import { Check, Copy, Download, ExternalLink, Share2, X } from 'lucide-react';
+import type { Product } from '../types/product';
+import { formatDimensionsSummary } from '../utils/units';
+import { buildClientProductUrl } from '../utils/urls';
+
+interface ShareModalProps {
+  product: Product;
+  onClose: () => void;
+}
+
+export function ShareModal({ product, onClose }: ShareModalProps) {
+  const shareUrl = buildClientProductUrl(product.product_id);
+  const [qrDataUrl, setQrDataUrl] = useState<string>('');
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    QRCode.toDataURL(shareUrl, {
+      width: 512,
+      margin: 2,
+      color: { dark: '#202124', light: '#FFFFFF' },
+    })
+      .then(setQrDataUrl)
+      .catch(() => setQrDataUrl(''));
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [shareUrl, onClose]);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      // Fallback select
+      const input = document.getElementById('share-product-url') as HTMLInputElement | null;
+      input?.select();
+    }
+  };
+
+  const handleDownloadQr = () => {
+    if (!qrDataUrl) return;
+    // Render crisp branded PNG card with product title & dimensions
+    const canvas = document.createElement('canvas');
+    canvas.width = 600;
+    canvas.height = 720;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.strokeStyle = '#E5E5E2';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(16, 16, canvas.width - 32, canvas.height - 32);
+
+    ctx.fillStyle = '#777777';
+    ctx.font = '600 18px Inter, system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('PRODUCT SPACE · 3D & AR VIEW', 300, 64);
+
+    const img = new Image();
+    img.onload = () => {
+      ctx.drawImage(img, 90, 92, 420, 420);
+      ctx.fillStyle = '#202124';
+      ctx.font = '600 26px Inter, system-ui, sans-serif';
+      ctx.fillText(product.product_name, 300, 560);
+
+      ctx.fillStyle = '#777777';
+      ctx.font = '500 18px Inter, system-ui, sans-serif';
+      ctx.fillText(
+        `${product.product_id} · ${formatDimensionsSummary(product.dimensions, product.display_unit)}`,
+        300,
+        598
+      );
+
+      ctx.fillStyle = '#3478F6';
+      ctx.font = '500 15px Inter, system-ui, sans-serif';
+      ctx.fillText('Scan with mobile camera to view in 3D & Actual-Size AR', 300, 646);
+
+      const link = document.createElement('a');
+      link.download = `${product.product_id}-qr.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    };
+    img.src = qrDataUrl;
+  };
+
+  const handleNativeShare = async () => {
+    if (!navigator.share) return;
+    try {
+      await navigator.share({
+        title: `${product.product_name} — PRODUCT SPACE`,
+        text: `Explore ${product.product_name} (${formatDimensionsSummary(product.dimensions, product.display_unit)}) in 3D and Augmented Reality.`,
+        url: shareUrl,
+      });
+    } catch {
+      // Cancelled by user
+    }
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-[2px]"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="share-modal-title"
+    >
+      <div className="w-full max-w-lg rounded-lg border border-[#E5E5E2] bg-white p-6 shadow-xl">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#3478F6]">
+              Client Presentation Link
+            </span>
+            <h2 id="share-modal-title" className="mt-0.5 text-lg font-semibold text-[#202124]">
+              Share {product.product_name}
+            </h2>
+            <p className="text-xs text-[#777777] tabular-nums">
+              {product.product_id} · {formatDimensionsSummary(product.dimensions, product.display_unit)}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close share dialog"
+            className="rounded p-1 text-[#777777] hover:bg-[#F6F6F3] hover:text-[#202124] cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* Shareable URL + Copy */}
+        <div className="mt-5">
+          <label htmlFor="share-product-url" className="block text-xs font-medium text-[#202124]">
+            Unique Client URL
+          </label>
+          <div className="mt-1.5 flex items-center gap-2">
+            <input
+              id="share-product-url"
+              type="text"
+              readOnly
+              value={shareUrl}
+              onFocus={(e) => e.target.select()}
+              className="w-full rounded-md border border-[#E5E5E2] bg-[#F6F6F3] px-3 py-2 text-xs text-[#202124] focus:border-[#3478F6] focus:outline-none"
+            />
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-[#202124] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#333539] transition-colors cursor-pointer"
+            >
+              {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>{copied ? 'Copied' : 'Copy'}</span>
+            </button>
+          </div>
+        </div>
+
+        {/* QR Code */}
+        <div className="mt-5 flex flex-col sm:flex-row items-center gap-5 rounded-lg border border-[#E5E5E2] bg-[#F6F6F3] p-4">
+          <div className="shrink-0 rounded-md border border-[#E5E5E2] bg-white p-2.5">
+            {qrDataUrl ? (
+              <img src={qrDataUrl} alt={`QR Code for ${product.product_id}`} className="h-36 w-36" />
+            ) : (
+              <div className="h-36 w-36 animate-pulse bg-[#EFEFE9]" />
+            )}
+          </div>
+          <div className="flex-1 text-center sm:text-left">
+            <h3 className="text-sm font-semibold text-[#202124]">Mobile AR QR Code</h3>
+            <p className="mt-1 text-xs leading-relaxed text-[#777777]">
+              Clients scan this code with their phone camera to open the product directly in 3D &amp; Actual-Size AR without installing an app.
+            </p>
+            <div className="mt-3 flex flex-wrap items-center justify-center sm:justify-start gap-2">
+              <button
+                type="button"
+                onClick={handleDownloadQr}
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#E5E5E2] bg-white px-3 py-1.5 text-xs font-medium text-[#202124] hover:bg-[#EFEFE9] transition-colors cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Download QR</span>
+              </button>
+              {typeof navigator.share === 'function' && (
+                <button
+                  type="button"
+                  onClick={handleNativeShare}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[#E5E5E2] bg-white px-3 py-1.5 text-xs font-medium text-[#202124] hover:bg-[#EFEFE9] transition-colors cursor-pointer"
+                >
+                  <Share2 className="w-3.5 h-3.5" />
+                  <span>Native Share</span>
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Client Page Preview Link */}
+        <div className="mt-5 flex items-center justify-between border-t border-[#E5E5E2] pt-4">
+          <span className="text-xs text-[#777777]">
+            {product.published ? 'Published & visible to clients' : 'Draft — publish before sharing externally'}
+          </span>
+          <a
+            href={`#/product/${encodeURIComponent(product.product_id)}`}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#3478F6] hover:underline"
+          >
+            <span>Open Client Preview</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}

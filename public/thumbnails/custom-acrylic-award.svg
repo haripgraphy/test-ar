@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <defs>
+    <radialGradient id="bg4" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#ECECE6"/>
+    </radialGradient>
+    <linearGradient id="acrylic4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#DCECF9" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#B5D4F0" stop-opacity="0.5"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg4)"/>
+  <ellipse cx="320" cy="402" rx="134" ry="15" fill="#202124" fill-opacity="0.10"/>
+  <rect x="206" y="362" width="228" height="34" rx="3" fill="#2B2E34"/>
+  <rect x="206" y="362" width="228" height="6" fill="#464B55"/>
+  <path d="M226 362L254 114L320 88L386 114L414 362Z" fill="url(#acrylic4)" stroke="#8EBBE4" stroke-width="2"/>
+  <path d="M254 114L320 88L320 362L226 362Z" fill="#FFFFFF" fill-opacity="0.22"/>
+  <polygon points="320,164 352,204 320,244 288,204" fill="#D8DCE2" stroke="#9EA5B0" stroke-width="1.5"/>
+  <rect x="266" y="294" width="108" height="10" rx="2" fill="#C4C9D2"/>
+</svg>

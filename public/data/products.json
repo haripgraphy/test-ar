@@ -1,0 +1,98 @@
+[
+  {
+    "product_id": "TROPHY_001",
+    "product_name": "Excellence Award 2026",
+    "description": "Custom architectural corporate award featuring twin brushed-gold asymmetric spires, a stepped anodized plinth, and an optical acrylic prism core crowned with a faceted crest.",
+    "model_glb": "./models/excellence-award-2026.glb",
+    "model_usdz": "",
+    "thumbnail": "./thumbnails/excellence-award-2026.svg",
+    "dimensions": {
+      "height": 0.28,
+      "width": 0.12,
+      "depth": 0.08,
+      "unit": "metres"
+    },
+    "display_unit": "cm",
+    "model_scale": 1,
+    "dimensions_confirmed": true,
+    "material": "Metal and Acrylic",
+    "finish": "Brushed Gold",
+    "category": "Awards",
+    "published": true,
+    "updated_at": "2026-12-15T10:00:00.000Z",
+    "model_file_name": "excellence-award-2026.glb",
+    "model_file_size": 95120
+  },
+  {
+    "product_id": "TROPHY_002",
+    "product_name": "Innovation Trophy",
+    "description": "Helical multi-tier architectural recognition tower machined from aerospace aluminum over a matte obsidian base, accented with a floating sapphire crystal orbital ring.",
+    "model_glb": "./models/innovation-trophy.glb",
+    "model_usdz": "",
+    "thumbnail": "./thumbnails/innovation-trophy.svg",
+    "dimensions": {
+      "height": 0.24,
+      "width": 0.11,
+      "depth": 0.09,
+      "unit": "metres"
+    },
+    "display_unit": "cm",
+    "model_scale": 1,
+    "dimensions_confirmed": true,
+    "material": "Anodized Aluminum & Crystal",
+    "finish": "Matte Obsidian & Brushed Chrome",
+    "category": "Awards",
+    "published": true,
+    "updated_at": "2026-12-14T15:30:00.000Z",
+    "model_file_name": "innovation-trophy.glb",
+    "model_file_size": 66950
+  },
+  {
+    "product_id": "GIFT_001",
+    "product_name": "Corporate Gift",
+    "description": "Executive desk sculpture crafted from interlocking oiled American walnut and CNC-milled solid brass blocks. Precision balanced for tabletop presentation.",
+    "model_glb": "./models/corporate-gift.glb",
+    "model_usdz": "",
+    "thumbnail": "./thumbnails/corporate-gift.svg",
+    "dimensions": {
+      "height": 0.1,
+      "width": 0.1,
+      "depth": 0.1,
+      "unit": "metres"
+    },
+    "display_unit": "cm",
+    "model_scale": 1,
+    "dimensions_confirmed": true,
+    "material": "Machined Brass & Walnut",
+    "finish": "Satin Brass & Oiled Walnut",
+    "category": "Corporate Gifts",
+    "published": true,
+    "updated_at": "2026-12-12T09:15:00.000Z",
+    "model_file_name": "corporate-gift.glb",
+    "model_file_size": 5920
+  },
+  {
+    "product_id": "ACRYLIC_001",
+    "product_name": "Custom Acrylic Award",
+    "description": "Minimal beveled cast-acrylic monolith anchored into a weighted slate aluminum base bar with an embedded brushed-silver emblem.",
+    "model_glb": "./models/custom-acrylic-award.glb",
+    "model_usdz": "",
+    "thumbnail": "./thumbnails/custom-acrylic-award.svg",
+    "dimensions": {
+      "height": 0.22,
+      "width": 0.14,
+      "depth": 0.05,
+      "unit": "metres"
+    },
+    "display_unit": "cm",
+    "model_scale": 1,
+    "dimensions_confirmed": true,
+    "material": "Cast Optical Acrylic & Aluminum",
+    "finish": "Frosted Edge & Brushed Silver",
+    "category": "Acrylic Awards",
+    "published": true,
+    "updated_at": "2026-12-10T14:45:00.000Z",
+    "model_file_name": "custom-acrylic-award.glb",
+    "model_file_size": 7480
+  }
+]
