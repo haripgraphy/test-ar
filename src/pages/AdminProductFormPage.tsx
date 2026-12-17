@@ -26,7 +26,7 @@ import {
 } from '../services/productApi';
 import { saveBlob } from '../services/blobStore';
 import { MAX_UPLOAD_BYTES } from '../config';
-import { formatFileSize, fromMetres, toMetres } from '../utils/units';
+import { formatFileSize, fromMetres } from '../utils/units';
 import { AdminLayout } from '../components/AdminLayout';
 import { ProductViewer3D } from '../components/ProductViewer3D';
 import { AssetImage } from '../components/AssetImage';
@@ -56,11 +56,7 @@ export function AdminProductFormPage() {
   const [finish, setFinish] = useState('');
 
   const [unit, setUnit] = useState<DimensionUnit>(() => getAppSettings().defaultUnit);
-  const [heightInput, setHeightInput] = useState('28');
-  const [widthInput, setWidthInput] = useState('12');
-  const [depthInput, setDepthInput] = useState('8');
   const [modelScale, setModelScale] = useState<number>(1);
-  const [dimensionsConfirmed, setDimensionsConfirmed] = useState<boolean>(false);
 
   const [modelGlb, setModelGlb] = useState<string>('');
   const [modelFileName, setModelFileName] = useState<string>('');
@@ -110,11 +106,7 @@ export function AdminProductFormPage() {
         setMaterial(item.material);
         setFinish(item.finish);
         setUnit(u);
-        setHeightInput(String(fromMetres(item.dimensions.height, u)));
-        setWidthInput(String(fromMetres(item.dimensions.width, u)));
-        setDepthInput(String(fromMetres(item.dimensions.depth, u)));
         setModelScale(item.model_scale || 1);
-        setDimensionsConfirmed(item.dimensions_confirmed);
         setModelGlb(item.model_glb);
         setModelFileName(item.model_file_name || item.model_glb.split('/').pop() || 'model.glb');
         setModelFileSize(item.model_file_size);
@@ -126,16 +118,6 @@ export function AdminProductFormPage() {
       })
       .finally(() => setLoadingExisting(false));
   }, [isEdit, productId]);
-
-  const handleUnitChange = (nextUnit: DimensionUnit) => {
-    const hM = toMetres(parseFloat(heightInput) || 0, unit);
-    const wM = toMetres(parseFloat(widthInput) || 0, unit);
-    const dM = toMetres(parseFloat(depthInput) || 0, unit);
-    setUnit(nextUnit);
-    setHeightInput(String(fromMetres(hM, nextUnit)));
-    setWidthInput(String(fromMetres(wM, nextUnit)));
-    setDepthInput(String(fromMetres(dM, nextUnit)));
-  };
 
   const handleGlbFile = async (file: File) => {
     setModelError('');
@@ -157,7 +139,6 @@ export function AdminProductFormPage() {
       setModelFileName(file.name);
       setModelFileSize(file.size);
       setMeasuredDims(null);
-      setDimensionsConfirmed(false);
     } catch {
       setModelError('Failed to save 3D file in browser storage.');
     } finally {
@@ -215,17 +196,6 @@ export function AdminProductFormPage() {
     }
   };
 
-  const handleAutoMatchScale = () => {
-    if (!measuredDims || measuredDims.height <= 0) return;
-    const targetHeightM = toMetres(parseFloat(heightInput) || 0, unit);
-    if (targetHeightM <= 0) return;
-    // measuredDims already reflects current modelScale, so recover base unscaled height first
-    const baseHeight = measuredDims.height / (modelScale || 1);
-    const nextScale = Number((targetHeightM / baseHeight).toFixed(4));
-    if (nextScale > 0 && Number.isFinite(nextScale)) {
-      setModelScale(nextScale);
-    }
-  };
 
   const previewProduct: Product = useMemo(
     () => ({
@@ -236,14 +206,14 @@ export function AdminProductFormPage() {
       model_usdz: modelUsdz,
       thumbnail,
       dimensions: {
-        height: toMetres(parseFloat(heightInput) || 0, unit),
-        width: toMetres(parseFloat(widthInput) || 0, unit),
-        depth: toMetres(parseFloat(depthInput) || 0, unit),
+        height: measuredDims?.height ?? 0,
+        width: measuredDims?.width ?? 0,
+        depth: measuredDims?.depth ?? 0,
         unit: 'metres',
       },
       display_unit: unit,
       model_scale: modelScale || 1,
-      dimensions_confirmed: dimensionsConfirmed,
+      dimensions_confirmed: true,
       material: material || 'Custom Material',
       finish: finish || 'Standard Finish',
       category,
@@ -257,12 +227,9 @@ export function AdminProductFormPage() {
       modelGlb,
       modelUsdz,
       thumbnail,
-      heightInput,
-      widthInput,
-      depthInput,
+      measuredDims,
       unit,
       modelScale,
-      dimensionsConfirmed,
       material,
       finish,
       category,
@@ -277,11 +244,22 @@ export function AdminProductFormPage() {
     []
   );
 
+  // Real size of the model in metres, as the viewer measures it (bounding box × scale multiplier).
+  const readModelSize = (): { height: number; width: number; depth: number } | null => {
+    const round = (v: number) => Number(v.toFixed(4));
+    const el = viewerRef.current;
+    let dims = measuredDims;
+    if (el?.loaded && typeof el.getDimensions === 'function') {
+      const d = el.getDimensions();
+      dims = { width: d.x, height: d.y, depth: d.z };
+    }
+    if (!dims || dims.height <= 0 || dims.width <= 0 || dims.depth <= 0) return null;
+    return { height: round(dims.height), width: round(dims.width), depth: round(dims.depth) };
+  };
+
   const submitProduct = async (publishState: boolean) => {
     setFormError('');
-    const hM = toMetres(parseFloat(heightInput), unit);
-    const wM = toMetres(parseFloat(widthInput), unit);
-    const dM = toMetres(parseFloat(depthInput), unit);
+    const size = readModelSize();
 
     if (!name.trim()) {
       setFormError('Please enter a product name.');
@@ -295,12 +273,8 @@ export function AdminProductFormPage() {
       setFormError('Please upload a GLB or glTF 3D model before saving.');
       return;
     }
-    if (hM <= 0 || wM <= 0 || dM <= 0) {
-      setFormError('Height, width, and depth must all be greater than zero.');
-      return;
-    }
-    if (!dimensionsConfirmed) {
-      setFormError('Please confirm the final physical dimensions and scale before publishing.');
+    if (!size) {
+      setFormError('Wait for the 3D preview to finish loading so the model size can be measured.');
       return;
     }
 
@@ -314,14 +288,12 @@ export function AdminProductFormPage() {
         model_usdz: modelUsdz || '',
         thumbnail,
         dimensions: {
-          height: hM,
-          width: wM,
-          depth: dM,
+          ...size,
           unit: 'metres',
         },
         display_unit: unit,
         model_scale: modelScale || 1,
-        dimensions_confirmed: dimensionsConfirmed,
+        dimensions_confirmed: true,
         material: material.trim() || 'Custom Material',
         finish: finish.trim() || 'Standard Finish',
         category: category.trim() || 'Custom',
@@ -408,8 +380,8 @@ export function AdminProductFormPage() {
           </h1>
           <p className="mt-0.5 text-sm text-[#777777]">
             {isEdit
-              ? 'Update specifications, replace 3D assets, calibrate AR dimensions, or control publishing status.'
-              : 'Upload a GLB/glTF model, calibrate its physical dimensions in metres, and publish a client AR link.'}
+              ? 'Update specifications, replace 3D assets, adjust the model scale, or control publishing status.'
+              : 'Upload a GLB/glTF model, check its real size and scale, and publish a client AR link.'}
           </p>
         </div>
 
@@ -691,97 +663,30 @@ export function AdminProductFormPage() {
             </div>
           </section>
 
-          {/* Section 3: Physical Dimensions & Scale Calibration */}
+          {/* Section 3: Size (measured from the model) & Scale */}
           <section className="rounded-lg border border-[#E5E5E2] bg-white p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Ruler className="w-4 h-4 text-[#3478F6]" />
                 <h2 className="text-sm font-semibold text-[#202124]">
-                  3. Physical Dimensions &amp; AR Scale
+                  3. Size &amp; AR Scale
                 </h2>
               </div>
-
-              <div className="inline-flex rounded border border-[#E5E5E2] bg-[#F6F6F3] p-0.5">
-                {(['mm', 'cm', 'm'] as DimensionUnit[]).map((u) => (
-                  <button
-                    key={u}
-                    type="button"
-                    onClick={() => handleUnitChange(u)}
-                    className={`rounded px-2.5 py-0.5 text-xs font-medium cursor-pointer ${
-                      unit === u ? 'bg-white text-[#202124] shadow-xs' : 'text-[#777777]'
-                    }`}
-                  >
-                    {u}
-                  </button>
-                ))}
-              </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-3">
-              <div>
-                <label htmlFor="dim-h" className="block text-xs font-medium text-[#202124]">
-                  Height ({unit})
-                </label>
-                <input
-                  id="dim-h"
-                  type="number"
-                  step="any"
-                  min="0.001"
-                  required
-                  value={heightInput}
-                  onChange={(e) => {
-                    setHeightInput(e.target.value);
-                    setDimensionsConfirmed(false);
-                  }}
-                  className="mt-1 w-full rounded-md border border-[#E5E5E2] bg-[#F6F6F3] px-3 py-2 text-sm tabular-nums text-[#202124] focus:border-[#3478F6] focus:bg-white focus:outline-none"
-                />
-              </div>
-              <div>
-                <label htmlFor="dim-w" className="block text-xs font-medium text-[#202124]">
-                  Width ({unit})
-                </label>
-                <input
-                  id="dim-w"
-                  type="number"
-                  step="any"
-                  min="0.001"
-                  required
-                  value={widthInput}
-                  onChange={(e) => {
-                    setWidthInput(e.target.value);
-                    setDimensionsConfirmed(false);
-                  }}
-                  className="mt-1 w-full rounded-md border border-[#E5E5E2] bg-[#F6F6F3] px-3 py-2 text-sm tabular-nums text-[#202124] focus:border-[#3478F6] focus:bg-white focus:outline-none"
-                />
-              </div>
-              <div>
-                <label htmlFor="dim-d" className="block text-xs font-medium text-[#202124]">
-                  Depth ({unit})
-                </label>
-                <input
-                  id="dim-d"
-                  type="number"
-                  step="any"
-                  min="0.001"
-                  required
-                  value={depthInput}
-                  onChange={(e) => {
-                    setDepthInput(e.target.value);
-                    setDimensionsConfirmed(false);
-                  }}
-                  className="mt-1 w-full rounded-md border border-[#E5E5E2] bg-[#F6F6F3] px-3 py-2 text-sm tabular-nums text-[#202124] focus:border-[#3478F6] focus:bg-white focus:outline-none"
-                />
-              </div>
+            <div className="rounded-md border border-[#E5E5E2] bg-[#F6F6F3] px-3.5 py-3">
+              <p className="text-[11px] font-medium uppercase tracking-wide text-[#777777]">Actual size (measured from the 3D model)</p>
+              <p className="mt-1 text-sm font-semibold tabular-nums text-[#202124]">
+                {measuredDims
+                  ? `${fromMetres(measuredDims.height, unit)} (H) × ${fromMetres(measuredDims.width, unit)} (W) × ${fromMetres(measuredDims.depth, unit)} (D) ${unit}`
+                  : modelGlb
+                    ? 'Measuring… wait for the 3D preview to load.'
+                    : 'Upload a 3D model to measure its size.'}
+              </p>
+              <p className="mt-1 text-[11px] text-[#777777]">
+                This is what clients see on the product card and in AR. Change the scale multiplier below if the size is wrong.
+              </p>
             </div>
-
-            <p className="text-[11px] text-[#777777] tabular-nums">
-              Stored internally in metres:{' '}
-              <span className="font-semibold text-[#202124]">
-                {toMetres(parseFloat(heightInput) || 0, unit)} m (H) ×{' '}
-                {toMetres(parseFloat(widthInput) || 0, unit)} m (W) ×{' '}
-                {toMetres(parseFloat(depthInput) || 0, unit)} m (D)
-              </span>
-            </p>
 
             {/* Scale Adjustment for Imported GLB */}
             <div className="rounded-md border border-[#E5E5E2] bg-[#F6F6F3] p-3.5 space-y-2.5">
@@ -790,13 +695,6 @@ export function AdminProductFormPage() {
                   <Scale className="w-3.5 h-3.5 text-[#3478F6]" />
                   Model Scale Multiplier
                 </span>
-                {measuredDims && (
-                  <span className="text-[11px] text-[#777777] tabular-nums">
-                    Current GLB size: {fromMetres(measuredDims.height, unit)} ×{' '}
-                    {fromMetres(measuredDims.width, unit)} ×{' '}
-                    {fromMetres(measuredDims.depth, unit)} {unit}
-                  </span>
-                )}
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
@@ -829,29 +727,8 @@ export function AdminProductFormPage() {
                 >
                   0.001× (mm→m)
                 </button>
-                {measuredDims && (
-                  <button
-                    type="button"
-                    onClick={handleAutoMatchScale}
-                    className="rounded border border-[#3478F6]/40 bg-[#3478F6]/10 px-2.5 py-1 text-[11px] font-semibold text-[#3478F6] hover:bg-[#3478F6]/15 cursor-pointer"
-                  >
-                    Auto-Fit Height to Target
-                  </button>
-                )}
               </div>
             </div>
-
-            <label className="flex items-start gap-2.5 cursor-pointer pt-1">
-              <input
-                type="checkbox"
-                checked={dimensionsConfirmed}
-                onChange={(e) => setDimensionsConfirmed(e.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded border-[#E5E5E2] accent-[#3478F6]"
-              />
-              <span className="text-xs leading-relaxed text-[#202124]">
-                I confirm these final physical dimensions and 1:1 model scale for client Augmented Reality placement.
-              </span>
-            </label>
           </section>
 
           {/* Section 4: Thumbnail */}

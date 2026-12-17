@@ -7,9 +7,9 @@
     "model_usdz": "",
     "thumbnail": "",
     "dimensions": {
-      "height": 0.28,
-      "width": 0.12,
-      "depth": 0.08,
+      "height": 0.6012,
+      "width": 1.0046,
+      "depth": 0.3113,
       "unit": "metres"
     },
     "display_unit": "cm",
@@ -32,9 +32,9 @@
     "model_usdz": "",
     "thumbnail": "./thumbnails/re_nh_44-mxrbos6z.png",
     "dimensions": {
-      "height": 0.28,
-      "width": 0.12,
-      "depth": 0.08,
+      "height": 0.256,
+      "width": 0.2666,
+      "depth": 0.3351,
       "unit": "metres"
     },
     "display_unit": "cm",
@@ -57,9 +57,9 @@
     "model_usdz": "./models/trophy_005-mxrbhd4a.usdz",
     "thumbnail": "./thumbnails/trophy_005-mxrbhd4a.png",
     "dimensions": {
-      "height": 0.28,
-      "width": 0.12,
-      "depth": 0.08,
+      "height": 0.207,
+      "width": 0.0748,
+      "depth": 0.15,
       "unit": "metres"
     },
     "display_unit": "cm",

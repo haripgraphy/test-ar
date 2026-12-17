@@ -370,6 +370,7 @@ export function ProductViewer3D({
             shadow-softness="0.85"
             exposure="1.05"
             environment-image="neutral"
+            loading="eager"
             scale={scaleString}
             camera-orbit={CAMERA_ORBITS[cameraPreset]}
             ar
