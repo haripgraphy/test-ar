@@ -70,29 +70,5 @@
     "updated_at": "2026-12-12T09:15:00.000Z",
     "model_file_name": "corporate-gift.glb",
     "model_file_size": 5920
-  },
-  {
-    "product_id": "ACRYLIC_001",
-    "product_name": "Custom Acrylic Award",
-    "description": "Minimal beveled cast-acrylic monolith anchored into a weighted slate aluminum base bar with an embedded brushed-silver emblem.",
-    "model_glb": "./models/custom-acrylic-award.glb",
-    "model_usdz": "",
-    "thumbnail": "./thumbnails/custom-acrylic-award.svg",
-    "dimensions": {
-      "height": 0.22,
-      "width": 0.14,
-      "depth": 0.05,
-      "unit": "metres"
-    },
-    "display_unit": "cm",
-    "model_scale": 1,
-    "dimensions_confirmed": true,
-    "material": "Cast Optical Acrylic & Aluminum",
-    "finish": "Frosted Edge & Brushed Silver",
-    "category": "Acrylic Awards",
-    "published": true,
-    "updated_at": "2026-12-10T14:45:00.000Z",
-    "model_file_name": "custom-acrylic-award.glb",
-    "model_file_size": 7480
   }
 ]
