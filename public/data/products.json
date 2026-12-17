@@ -1,5 +1,31 @@
 [
   {
+    "product_id": "TROPHY_005",
+    "product_name": "Test AMD",
+    "description": "Custom manufactured 3D product.",
+    "model_glb": "./models/trophy_005-mxrbhd4a.glb",
+    "model_usdz": "./models/trophy_005-mxrbhd4a.usdz",
+    "thumbnail": "./thumbnails/trophy_005-mxrbhd4a.png",
+    "dimensions": {
+      "height": 0.28,
+      "width": 0.12,
+      "depth": 0.08,
+      "unit": "metres"
+    },
+    "display_unit": "cm",
+    "model_scale": 1,
+    "dimensions_confirmed": true,
+    "material": "Custom Material",
+    "finish": "Glossy",
+    "category": "Acrylic Awards",
+    "published": true,
+    "model_file_name": "Amd_test5 re_AR.glb",
+    "model_file_size": 1656372,
+    "usdz_file_name": "Amd_test5 re_AR.usdz",
+    "usdz_file_size": 1916501,
+    "updated_at": "2026-12-17T08:48:29.123Z"
+  },
+  {
     "product_id": "TROPHY_001",
     "product_name": "Excellence Award 2026",
     "description": "Custom architectural corporate award featuring twin brushed-gold asymmetric spires, a stepped anodized plinth, and an optical acrylic prism core crowned with a faceted crest.",
