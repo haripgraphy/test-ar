@@ -1,5 +1,30 @@
 [
   {
+    "product_id": "2",
+    "product_name": "Engne",
+    "description": "Custom manufactured 3D product.",
+    "model_glb": "./models/2-mxrirarm.glb",
+    "model_usdz": "",
+    "thumbnail": "./thumbnails/2-mxrirarm.png",
+    "dimensions": {
+      "height": 0.467,
+      "width": 0.5272,
+      "depth": 0.43,
+      "unit": "metres"
+    },
+    "display_unit": "cm",
+    "model_scale": 1,
+    "dimensions_confirmed": true,
+    "material": "Custom Material",
+    "finish": "Standard Finish",
+    "category": "Awards",
+    "published": true,
+    "model_file_name": "re_bullet_350_engine.glb",
+    "model_file_size": 3720276,
+    "usdz_file_name": "",
+    "updated_at": "2026-12-17T12:12:09.015Z"
+  },
+  {
     "product_id": "BIKE",
     "product_name": "RE_ Bike",
     "description": "Custom manufactured 3D product.",
