@@ -1,5 +1,30 @@
 [
   {
+    "product_id": "BIKE",
+    "product_name": "RE_ Bike",
+    "description": "Custom manufactured 3D product.",
+    "model_glb": "./models/bike-mxrbzno9.glb",
+    "model_usdz": "",
+    "thumbnail": "",
+    "dimensions": {
+      "height": 0.28,
+      "width": 0.12,
+      "depth": 0.08,
+      "unit": "metres"
+    },
+    "display_unit": "cm",
+    "model_scale": 0.5,
+    "dimensions_confirmed": true,
+    "material": "Plastic",
+    "finish": "Standard Finish",
+    "category": "Custom Prototypes",
+    "published": true,
+    "model_file_name": "RE Bike.glb",
+    "model_file_size": 5136680,
+    "usdz_file_name": "",
+    "updated_at": "2026-12-17T09:02:39.765Z"
+  },
+  {
     "product_id": "RE_NH_44",
     "product_name": "NH 44",
     "description": "Custom manufactured 3D product.",
