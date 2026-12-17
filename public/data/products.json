@@ -26,30 +26,6 @@
     "updated_at": "2026-12-17T08:48:29.123Z"
   },
   {
-    "product_id": "TROPHY_001",
-    "product_name": "Excellence Award 2026",
-    "description": "Custom architectural corporate award featuring twin brushed-gold asymmetric spires, a stepped anodized plinth, and an optical acrylic prism core crowned with a faceted crest.",
-    "model_glb": "./models/excellence-award-2026.glb",
-    "model_usdz": "",
-    "thumbnail": "./thumbnails/excellence-award-2026.svg",
-    "dimensions": {
-      "height": 0.28,
-      "width": 0.12,
-      "depth": 0.08,
-      "unit": "metres"
-    },
-    "display_unit": "cm",
-    "model_scale": 1,
-    "dimensions_confirmed": true,
-    "material": "Metal and Acrylic",
-    "finish": "Brushed Gold",
-    "category": "Awards",
-    "published": true,
-    "updated_at": "2026-12-15T10:00:00.000Z",
-    "model_file_name": "excellence-award-2026.glb",
-    "model_file_size": 95120
-  },
-  {
     "product_id": "TROPHY_002",
     "product_name": "Innovation Trophy",
     "description": "Helical multi-tier architectural recognition tower machined from aerospace aluminum over a matte obsidian base, accented with a floating sapphire crystal orbital ring.",
