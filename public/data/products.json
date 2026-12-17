@@ -1,5 +1,30 @@
 [
   {
+    "product_id": "RE_NH_44",
+    "product_name": "NH 44",
+    "description": "Custom manufactured 3D product.",
+    "model_glb": "./models/re_nh_44-mxrbos6z.glb",
+    "model_usdz": "",
+    "thumbnail": "./thumbnails/re_nh_44-mxrbos6z.png",
+    "dimensions": {
+      "height": 0.28,
+      "width": 0.12,
+      "depth": 0.08,
+      "unit": "metres"
+    },
+    "display_unit": "cm",
+    "model_scale": 1,
+    "dimensions_confirmed": true,
+    "material": "Plastic",
+    "finish": "Glossy",
+    "category": "Custom Prototypes",
+    "published": true,
+    "model_file_name": "royal_enfield_nh44_lite.glb",
+    "model_file_size": 2266660,
+    "usdz_file_name": "",
+    "updated_at": "2026-12-17T08:54:13.525Z"
+  },
+  {
     "product_id": "TROPHY_005",
     "product_name": "Test AMD",
     "description": "Custom manufactured 3D product.",
