@@ -24,29 +24,5 @@
     "usdz_file_name": "Amd_test5 re_AR.usdz",
     "usdz_file_size": 1916501,
     "updated_at": "2026-12-17T08:48:29.123Z"
-  },
-  {
-    "product_id": "TROPHY_002",
-    "product_name": "Innovation Trophy",
-    "description": "Helical multi-tier architectural recognition tower machined from aerospace aluminum over a matte obsidian base, accented with a floating sapphire crystal orbital ring.",
-    "model_glb": "./models/innovation-trophy.glb",
-    "model_usdz": "",
-    "thumbnail": "./thumbnails/innovation-trophy.svg",
-    "dimensions": {
-      "height": 0.24,
-      "width": 0.11,
-      "depth": 0.09,
-      "unit": "metres"
-    },
-    "display_unit": "cm",
-    "model_scale": 1,
-    "dimensions_confirmed": true,
-    "material": "Anodized Aluminum & Crystal",
-    "finish": "Matte Obsidian & Brushed Chrome",
-    "category": "Awards",
-    "published": true,
-    "updated_at": "2026-12-14T15:30:00.000Z",
-    "model_file_name": "innovation-trophy.glb",
-    "model_file_size": 66950
   }
 ]
