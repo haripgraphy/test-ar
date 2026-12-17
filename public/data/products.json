@@ -46,29 +46,5 @@
     "updated_at": "2026-12-14T15:30:00.000Z",
     "model_file_name": "innovation-trophy.glb",
     "model_file_size": 66950
-  },
-  {
-    "product_id": "GIFT_001",
-    "product_name": "Corporate Gift",
-    "description": "Executive desk sculpture crafted from interlocking oiled American walnut and CNC-milled solid brass blocks. Precision balanced for tabletop presentation.",
-    "model_glb": "./models/corporate-gift.glb",
-    "model_usdz": "",
-    "thumbnail": "./thumbnails/corporate-gift.svg",
-    "dimensions": {
-      "height": 0.1,
-      "width": 0.1,
-      "depth": 0.1,
-      "unit": "metres"
-    },
-    "display_unit": "cm",
-    "model_scale": 1,
-    "dimensions_confirmed": true,
-    "material": "Machined Brass & Walnut",
-    "finish": "Satin Brass & Oiled Walnut",
-    "category": "Corporate Gifts",
-    "published": true,
-    "updated_at": "2026-12-12T09:15:00.000Z",
-    "model_file_name": "corporate-gift.glb",
-    "model_file_size": 5920
   }
 ]
