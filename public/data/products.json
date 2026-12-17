@@ -5,7 +5,7 @@
     "description": "Custom manufactured 3D product.",
     "model_glb": "./models/bike-mxrbzno9.glb",
     "model_usdz": "",
-    "thumbnail": "",
+    "thumbnail": "./thumbnails/bike-mxrck6hj.png",
     "dimensions": {
       "height": 1.2024,
       "width": 2.0093,
@@ -22,7 +22,7 @@
     "model_file_name": "RE Bike.glb",
     "model_file_size": 5136680,
     "usdz_file_name": "",
-    "updated_at": "2026-12-17T09:17:43.408Z"
+    "updated_at": "2026-12-17T09:18:34.214Z"
   },
   {
     "product_id": "RE_NH_44",
