@@ -25,6 +25,7 @@ import {
   updateProduct,
 } from '../services/productApi';
 import { saveBlob } from '../services/blobStore';
+import { MAX_UPLOAD_BYTES } from '../config';
 import { formatFileSize, fromMetres, toMetres } from '../utils/units';
 import { AdminLayout } from '../components/AdminLayout';
 import { ProductViewer3D } from '../components/ProductViewer3D';
@@ -83,6 +84,7 @@ export function AdminProductFormPage() {
   } | null>(null);
 
   const [saving, setSaving] = useState(false);
+  const [saveStatus, setSaveStatus] = useState('');
   const [formError, setFormError] = useState('');
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
 
@@ -142,8 +144,8 @@ export function AdminProductFormPage() {
       setModelError('Unsupported file format. Please upload a .glb or .gltf 3D model.');
       return;
     }
-    if (file.size > 100 * 1024 * 1024) {
-      setModelError('File exceeds 100 MB limit. Optimize geometry or textures before uploading.');
+    if (file.size > MAX_UPLOAD_BYTES) {
+      setModelError('File exceeds the 100 MB GitHub limit. Optimize geometry or textures before uploading.');
       return;
     }
 
@@ -167,6 +169,10 @@ export function AdminProductFormPage() {
     setUsdzError('');
     if (!file.name.toLowerCase().endsWith('.usdz')) {
       setUsdzError('Unsupported AR file. Please upload a .usdz package.');
+      return;
+    }
+    if (file.size > MAX_UPLOAD_BYTES) {
+      setUsdzError('File exceeds the 100 MB GitHub limit.');
       return;
     }
     try {
@@ -327,15 +333,16 @@ export function AdminProductFormPage() {
       };
 
       if (isEdit && productId) {
-        await updateProduct(productId, payload);
+        await updateProduct(productId, payload, setSaveStatus);
       } else {
-        await createProduct(payload);
+        await createProduct(payload, setSaveStatus);
       }
-      navigate('/studio-admin');
+      navigate('/studio-admin', { state: { savedAt: Date.now() } });
     } catch (err) {
       setFormError(err instanceof Error ? err.message : 'Unable to save product.');
     } finally {
       setSaving(false);
+      setSaveStatus('');
     }
   };
 
@@ -346,8 +353,18 @@ export function AdminProductFormPage() {
 
   const handleDelete = async () => {
     if (!productId) return;
-    await deleteProduct(productId);
-    navigate('/studio-admin');
+    setDeleteDialogOpen(false);
+    setSaving(true);
+    setSaveStatus('Deleting product and its files…');
+    try {
+      await deleteProduct(productId);
+      navigate('/studio-admin', { state: { savedAt: Date.now() } });
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : 'Unable to delete product.');
+    } finally {
+      setSaving(false);
+      setSaveStatus('');
+    }
   };
 
   if (loadingExisting) {
@@ -530,7 +547,7 @@ export function AdminProductFormPage() {
                     Apple AR Quick Look (.USDZ) — Optional
                   </span>
                   <p className="text-[11px] text-[#777777]">
-                    If omitted, iOS Safari auto-converts the GLB for Quick Look.
+                    Recommended for glass and transparent materials. If omitted, iPhones convert the GLB automatically, which can lose those effects.
                   </p>
                 </div>
                 <input
@@ -895,6 +912,12 @@ export function AdminProductFormPage() {
             </div>
           )}
 
+          {saveStatus && (
+            <div className="rounded-md border border-[#3478F6]/30 bg-[#3478F6]/5 px-4 py-3 text-xs text-[#202124]">
+              {saveStatus} Keep this page open until it finishes.
+            </div>
+          )}
+
           {/* Publish / Save Actions */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5">
             <button
@@ -960,7 +983,7 @@ export function AdminProductFormPage() {
       <ConfirmDialog
         open={deleteDialogOpen}
         title="Delete Product"
-        message={`Permanently delete "${name || refId}"? This removes the product from the library and disables its client link.`}
+        message={`Permanently delete "${name || refId}"? This removes the product and its 3D files from the website and disables its client link.`}
         confirmLabel="Delete Product"
         destructive
         onCancel={() => setDeleteDialogOpen(false)}

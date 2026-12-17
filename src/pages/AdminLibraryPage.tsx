@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
-  CloudUpload,
+  AlertCircle,
   Eye,
   EyeOff,
   LayoutGrid,
@@ -14,22 +14,16 @@ import {
   Trash2,
 } from 'lucide-react';
 import type { Product } from '../types/product';
-import {
-  deleteProduct,
-  fetchProducts,
-  getAppSettings,
-  togglePublishProduct,
-  writeLocalCatalog,
-} from '../services/productApi';
-import { isIdbReference } from '../services/blobStore';
-import { getSessionGithubToken, syncCatalogToGitHub } from '../services/githubSync';
+import { deleteProduct, fetchProducts, togglePublishProduct } from '../services/productApi';
 import { formatDateShort, formatDimensionsSummary } from '../utils/units';
 import { AdminLayout } from '../components/AdminLayout';
 import { AssetImage } from '../components/AssetImage';
 import { ShareModal } from '../components/ShareModal';
 import { ConfirmDialog } from '../components/ConfirmDialog';
+import { DeployStatusBanner } from '../components/DeployStatusBanner';
 
 export function AdminLibraryPage() {
+  const location = useLocation();
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -38,18 +32,23 @@ export function AdminLibraryPage() {
 
   const [shareProduct, setShareProduct] = useState<Product | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Product | null>(null);
-  const [syncing, setSyncing] = useState(false);
-  const [syncMessage, setSyncMessage] = useState('');
+  const [busyId, setBusyId] = useState('');
+  const [actionError, setActionError] = useState('');
+  const [savedKey, setSavedKey] = useState<number>(
+    () => (location.state as { savedAt?: number } | null)?.savedAt || 0
+  );
 
-  const loadProducts = async () => {
-    setLoading(true);
-    const list = await fetchProducts();
-    setProducts(list);
-    setLoading(false);
-  };
-
+  // AdminGate only mounts this page once an admin has unlocked.
   useEffect(() => {
-    loadProducts();
+    let active = true;
+    fetchProducts().then((list) => {
+      if (!active) return;
+      setProducts(list);
+      setLoading(false);
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const categories = useMemo(() => {
@@ -71,58 +70,33 @@ export function AdminLibraryPage() {
     });
   }, [products, search, category]);
 
-  const hasLocalOnlyUploads = useMemo(
-    () =>
-      products.some(
-        (p) =>
-          isIdbReference(p.model_glb) ||
-          isIdbReference(p.model_usdz) ||
-          isIdbReference(p.thumbnail)
-      ),
-    [products]
-  );
-
-  const settings = getAppSettings();
-  const ghToken = getSessionGithubToken();
-  const canSyncGithub = Boolean(settings.githubOwner && settings.githubRepo && ghToken);
-
-  const handleGitHubSync = async () => {
-    if (!canSyncGithub) return;
-    setSyncing(true);
-    setSyncMessage('Starting GitHub sync...');
+  const runAction = async (productId: string, action: () => Promise<void>) => {
+    setBusyId(productId);
+    setActionError('');
     try {
-      const updated = await syncCatalogToGitHub(
-        products,
-        {
-          owner: settings.githubOwner,
-          repo: settings.githubRepo,
-          branch: settings.githubBranch || 'main',
-          token: ghToken,
-        },
-        setSyncMessage
-      );
-      writeLocalCatalog(updated);
-      setProducts(updated);
-      setSyncMessage('Synced to GitHub repository. GitHub Pages will rebuild shortly.');
+      await action();
+      setSavedKey(Date.now());
     } catch (err) {
-      setSyncMessage(err instanceof Error ? err.message : 'GitHub sync failed.');
+      setActionError(err instanceof Error ? err.message : 'The change could not be saved.');
     } finally {
-      setSyncing(false);
+      setBusyId('');
     }
   };
 
-  const handleTogglePublish = async (product: Product) => {
-    const updated = await togglePublishProduct(product.product_id);
-    setProducts((prev) =>
-      prev.map((p) => (p.product_id === updated.product_id ? updated : p))
-    );
-  };
+  const handleTogglePublish = (product: Product) =>
+    runAction(product.product_id, async () => {
+      const updated = await togglePublishProduct(product.product_id);
+      setProducts((prev) => prev.map((p) => (p.product_id === updated.product_id ? updated : p)));
+    });
 
   const handleConfirmDelete = async () => {
-    if (!deleteTarget) return;
-    await deleteProduct(deleteTarget.product_id);
-    setProducts((prev) => prev.filter((p) => p.product_id !== deleteTarget.product_id));
+    const target = deleteTarget;
+    if (!target) return;
     setDeleteTarget(null);
+    await runAction(target.product_id, async () => {
+      await deleteProduct(target.product_id);
+      setProducts((prev) => prev.filter((p) => p.product_id !== target.product_id));
+    });
   };
 
   return (
@@ -139,17 +113,6 @@ export function AdminLibraryPage() {
         </div>
 
         <div className="flex items-center gap-2.5">
-          {canSyncGithub && (
-            <button
-              type="button"
-              onClick={handleGitHubSync}
-              disabled={syncing}
-              className="inline-flex items-center gap-2 rounded-md border border-[#E5E5E2] bg-white px-3.5 py-2.5 text-xs font-semibold text-[#202124] hover:bg-[#F6F6F3] disabled:opacity-50 transition-colors cursor-pointer"
-            >
-              <CloudUpload className="w-4 h-4 text-[#3478F6]" />
-              <span>{syncing ? 'Syncing…' : 'Sync to GitHub'}</span>
-            </button>
-          )}
           <Link
             to="/studio-admin/upload"
             className="inline-flex items-center gap-2 rounded-md bg-[#3478F6] px-4 py-2.5 text-xs font-semibold tracking-wide text-white hover:bg-[#2567E3] transition-colors"
@@ -160,31 +123,17 @@ export function AdminLibraryPage() {
         </div>
       </div>
 
-      {/* Local Upload / GitHub Sync Banner */}
-      {(hasLocalOnlyUploads || syncMessage) && (
-        <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border border-[#E5E5E2] bg-white px-4 py-3 text-xs">
-          <div className="text-[#202124]">
-            {syncMessage ? (
-              <span>{syncMessage}</span>
-            ) : (
-              <span>
-                <span className="font-semibold">Local browser storage active:</span> Newly uploaded 3D files are saved in this browser&apos;s IndexedDB. To make them accessible on client smartphones over your published GitHub Pages site, connect GitHub Sync in{' '}
-                <Link to="/studio-admin/settings" className="font-semibold text-[#3478F6] hover:underline">
-                  Settings
-                </Link>
-                .
-              </span>
-            )}
-          </div>
-          {canSyncGithub && hasLocalOnlyUploads && !syncing && (
-            <button
-              type="button"
-              onClick={handleGitHubSync}
-              className="shrink-0 rounded-md bg-[#202124] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#333539] cursor-pointer"
-            >
-              Push Uploads Now
-            </button>
-          )}
+      <DeployStatusBanner refreshKey={savedKey} />
+
+      {busyId && (
+        <div className="mt-3 rounded-lg border border-[#E5E5E2] bg-white px-4 py-3 text-xs text-[#202124]">
+          Saving changes to {busyId}…
+        </div>
+      )}
+      {actionError && (
+        <div className="mt-3 flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
+          <AlertCircle className="h-4 w-4 shrink-0" />
+          <span>{actionError}</span>
         </div>
       )}
 
@@ -464,7 +413,7 @@ export function AdminLibraryPage() {
       <ConfirmDialog
         open={Boolean(deleteTarget)}
         title="Delete Product"
-        message={`Are you sure you want to permanently delete "${deleteTarget?.product_name}" (${deleteTarget?.product_id})? Its client presentation link will stop working.`}
+        message={`Are you sure you want to permanently delete "${deleteTarget?.product_name}" (${deleteTarget?.product_id})? Its 3D files are removed from the website and its client link will stop working.`}
         confirmLabel="Delete Product"
         destructive
         onCancel={() => setDeleteTarget(null)}

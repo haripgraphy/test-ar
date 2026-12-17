@@ -13,10 +13,27 @@ Interactive 3D Product Viewer & Web-Based Augmented Reality (WebAR) presentation
 - Interactive 3D studio powered by Google `@google/model-viewer` (drag rotate, pinch/scroll zoom, Front/Side/Back/Free presets, Auto-Rotate, Fullscreen, and live 3D bounding-box Dimension Hotspots).
 - Real-world 1:1 AR placement via **Apple AR Quick Look** (iOS Safari), **Google Scene Viewer**, and **WebXR** (`ar-scale="fixed"`), with honest device compatibility guidance and mobile QR handoff when opened on desktop.
 
-### 2. Secret Admin Portal (`/#/studio-admin`)
+### 2. Admin Portal (`/#/studio-admin`)
 - Not linked anywhere in the client interface.
-- Protected by an Admin Access Passcode (initial setup passcode: `PS-ADMIN-2026` — change it in **Settings**).
-- Upload `.glb` / `.gltf` models and optional `.usdz` packages, auto-preview in 3D, calibrate scale against physical dimensions (`mm`, `cm`, `m` stored internally in `metres`), capture 3D thumbnails, edit/unpublish/delete products, generate branded QR codes, and optionally publish uploaded 3D assets directly to your GitHub repository via **Settings → GitHub Repository Sync**.
+- Upload `.glb` / `.gltf` models and optional `.usdz` packages, auto-preview in 3D, calibrate scale against physical dimensions (`mm`, `cm`, `m` stored internally in `metres`), capture 3D thumbnails, edit/unpublish/delete products, and generate branded QR codes.
+- **Uploads are permanent.** Every save is committed straight to this repository (`public/models/`, `public/thumbnails/`, `public/data/products.json`). Files stay until an admin deletes or replaces them, and GitHub keeps the full history. The public site updates about 1–2 minutes after each change; the admin portal shows the deploy status.
+
+## Admin Access
+
+Admins need two things:
+
+1. **The shared admin passkey.** It is stored only as a salted PBKDF2 hash in `public/data/admin.json`. The first admin to sign in creates it; change it in **Settings**.
+2. **A GitHub fine-grained token**, needed once per device. This is the real protection: a static site has no server, so only someone with a token that can write to this repository can change the catalog.
+   - Create it at <https://github.com/settings/personal-access-tokens/new>.
+   - **Repository access:** *Only select repositories* → this repository.
+   - **Permissions:** *Contents: Read and write*; *Actions: Read-only* (optional, shows deploy status).
+   - Tick **Remember this device** to store the token encrypted with the passkey, so next time only the passkey is needed. Use **Settings → Forget This Device** on shared computers.
+
+Revoke a token on GitHub to remove that admin's access immediately.
+
+The repository the portal writes to is set in `src/config.ts` (or with the `VITE_GITHUB_OWNER`, `VITE_GITHUB_REPO` and `VITE_GITHUB_BRANCH` build variables).
+
+**Note:** in a public repository the catalog, drafts and 3D files are publicly readable on GitHub.
 
 ## Running Locally
 
@@ -35,9 +52,16 @@ npm run build
 
 1. Push this repository to GitHub (`main` or `master` branch).
 2. In your GitHub repository settings, go to **Settings → Pages → Source** and select **GitHub Actions**.
-3. The included `.github/workflows/deploy.yml` workflow builds `dist/` and deploys it automatically.
-4. To publish newly uploaded 3D models from the live website's Secret Admin Portal so client smartphones can load them remotely, open `/#/studio-admin/settings` and connect your repository + Fine-Grained Personal Access Token (`Contents: Read & Write`), or connect a backend API in `src/services/productApi.ts`.
+3. The included `.github/workflows/deploy.yml` workflow builds `dist/` and deploys it automatically, including after every admin upload.
+4. GitHub limits: 100 MB per file (keep models under 50 MB where possible), and about 1 GB for the whole repository. Replaced files stay in Git history.
 
 ## Backend Integration Notes
 
-`src/services/productApi.ts` and `src/services/blobStore.ts` isolate all persistence (`localStorage` + `IndexedDB` + `./data/products.json` seed + optional GitHub Contents API sync in `src/services/githubSync.ts`) so a dedicated REST/S3 backend can replace local storage without modifying UI components.
+All persistence is isolated in `src/services/`:
+
+- `productApi.ts`: catalog reads (live site for visitors, GitHub API for admins) and writes.
+- `githubRepo.ts`: commits files and the catalog to GitHub as one atomic commit via the Git Data API, retrying on top of concurrent changes.
+- `adminAuth.ts`: shared passkey and per-device encrypted token.
+- `blobStore.ts`: holds files picked in the upload form until they are saved.
+
+Swap `githubRepo.ts` for a REST/S3 backend to move off GitHub without changing UI components.

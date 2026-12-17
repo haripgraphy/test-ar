@@ -4,6 +4,7 @@ import { ClientProductPage } from './pages/ClientProductPage';
 import { AdminLibraryPage } from './pages/AdminLibraryPage';
 import { AdminProductFormPage } from './pages/AdminProductFormPage';
 import { AdminSettingsPage } from './pages/AdminSettingsPage';
+import { AdminGate } from './components/AdminLayout';
 
 export function App() {
   return (
@@ -13,11 +14,11 @@ export function App() {
         <Route path="/" element={<ClientShowcasePage />} />
         <Route path="/product/:productId" element={<ClientProductPage />} />
 
-        {/* Secret Studio Admin Portal */}
-        <Route path="/studio-admin" element={<AdminLibraryPage />} />
-        <Route path="/studio-admin/upload" element={<AdminProductFormPage />} />
-        <Route path="/studio-admin/edit/:productId" element={<AdminProductFormPage />} />
-        <Route path="/studio-admin/settings" element={<AdminSettingsPage />} />
+        {/* Admin Portal: passkey + GitHub token required */}
+        <Route path="/studio-admin" element={<AdminGate><AdminLibraryPage /></AdminGate>} />
+        <Route path="/studio-admin/upload" element={<AdminGate><AdminProductFormPage /></AdminGate>} />
+        <Route path="/studio-admin/edit/:productId" element={<AdminGate><AdminProductFormPage /></AdminGate>} />
+        <Route path="/studio-admin/settings" element={<AdminGate><AdminSettingsPage /></AdminGate>} />
 
         {/* Fallback */}
         <Route path="*" element={<Navigate to="/" replace />} />

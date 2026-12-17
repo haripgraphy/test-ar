@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import {
   Box,
@@ -12,45 +12,93 @@ import {
 } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import {
-  DEFAULT_ADMIN_PASSCODE,
+  MIN_PASSKEY_LENGTH,
+  createAdminPasskey,
   isAdminAuthenticated,
-  isUsingDefaultPasscode,
+  isDeviceRemembered,
   lockAdminSession,
-  verifyAdminPasscode,
+  unlockWithPasskey,
+  unlockWithToken,
+  type AuthResult,
 } from '../services/adminAuth';
+import { REPO_LABEL } from '../config';
 
 interface AdminLayoutProps {
   children: ReactNode;
 }
 
-export function AdminLayout({ children }: AdminLayoutProps) {
+type GateMode = 'passkey' | 'token' | 'setup';
+
+const inputClass =
+  'w-full rounded-md border border-[#E5E5E2] bg-[#F6F6F3] py-2.5 px-3 text-sm text-[#202124] focus:border-[#3478F6] focus:bg-white focus:outline-none';
+
+const LOCK_EVENT = 'product-space-admin-lock';
+
+/**
+ * Wraps every admin route. The page inside is only mounted after an admin
+ * unlocks, so pages can load data from GitHub straight away.
+ */
+export function AdminGate({ children }: AdminLayoutProps) {
   const [unlocked, setUnlocked] = useState<boolean>(() => isAdminAuthenticated());
-  const [passcode, setPasscode] = useState('');
+  const [mode, setMode] = useState<GateMode>(() => (isDeviceRemembered() ? 'passkey' : 'token'));
+  const [passkey, setPasskey] = useState('');
+  const [confirmPasskey, setConfirmPasskey] = useState('');
+  const [token, setToken] = useState('');
+  const [remember, setRemember] = useState(true);
   const [error, setError] = useState('');
   const [verifying, setVerifying] = useState(false);
 
+  useEffect(() => {
+    const onLock = () => {
+      setMode(isDeviceRemembered() ? 'passkey' : 'token');
+      setUnlocked(false);
+    };
+    window.addEventListener(LOCK_EVENT, onLock);
+    return () => window.removeEventListener(LOCK_EVENT, onLock);
+  }, []);
+
   const handleUnlock = async (e: FormEvent) => {
     e.preventDefault();
-    setVerifying(true);
     setError('');
-    const ok = await verifyAdminPasscode(passcode);
+    if (mode === 'setup' && passkey !== confirmPasskey) {
+      setError('The two passkeys do not match.');
+      return;
+    }
+    setVerifying(true);
+    let result: AuthResult;
+    if (mode === 'passkey') result = await unlockWithPasskey(passkey);
+    else if (mode === 'token') result = await unlockWithToken(passkey, token, remember);
+    else result = await createAdminPasskey(passkey, token, remember);
     setVerifying(false);
-    if (ok) {
+
+    if (result.ok) {
       setUnlocked(true);
-      setPasscode('');
-    } else {
-      setError('Invalid admin passcode. Please try again.');
+      setPasskey('');
+      setConfirmPasskey('');
+      setToken('');
+      return;
+    }
+    setError(result.error);
+    if (result.needsSetup) {
+      setMode('setup');
+      setError('No admin passkey exists yet. Choose one below to create it for all admins.');
+    } else if (result.needsToken) {
+      setMode('token');
     }
   };
 
-  const handleLock = () => {
-    lockAdminSession();
-    setUnlocked(false);
-  };
-
   if (!unlocked) {
+    const title =
+      mode === 'setup' ? 'Create the Admin Passkey' : 'Restricted Studio Access';
+    const intro =
+      mode === 'passkey'
+        ? 'Enter the admin passkey to manage 3D products.'
+        : mode === 'token'
+        ? `Enter the admin passkey and a GitHub token with write access to ${REPO_LABEL}. You only need the token once per device.`
+        : `This passkey is shared by all admins. It is saved (as a secure hash) in ${REPO_LABEL}.`;
+
     return (
-      <div className="min-h-screen bg-[#F6F6F3] flex flex-col items-center justify-center px-4">
+      <div className="min-h-screen bg-[#F6F6F3] flex flex-col items-center justify-center px-4 py-10">
         <div className="w-full max-w-md rounded-lg border border-[#E5E5E2] bg-white p-6 sm:p-8 shadow-sm">
           <div className="flex items-center justify-between">
             <BrandMark />
@@ -60,51 +108,130 @@ export function AdminLayout({ children }: AdminLayoutProps) {
             </span>
           </div>
 
-          <h1 className="mt-6 text-xl font-semibold text-[#202124]">
-            Restricted Studio Access
-          </h1>
-          <p className="mt-1.5 text-xs leading-relaxed text-[#777777]">
-            Enter the administrator passcode to manage 3D product models, physical dimensions, and client sharing links.
-          </p>
+          <h1 className="mt-6 text-xl font-semibold text-[#202124]">{title}</h1>
+          <p className="mt-1.5 text-xs leading-relaxed text-[#777777]">{intro}</p>
 
           <form onSubmit={handleUnlock} className="mt-5 space-y-4">
             <div>
-              <label htmlFor="admin-passcode" className="block text-xs font-medium text-[#202124]">
-                Admin Passcode
+              <label htmlFor="admin-passkey" className="block text-xs font-medium text-[#202124]">
+                {mode === 'setup' ? `New Admin Passkey (min ${MIN_PASSKEY_LENGTH} characters)` : 'Admin Passkey'}
               </label>
               <div className="relative mt-1.5">
                 <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777777]" />
                 <input
-                  id="admin-passcode"
+                  id="admin-passkey"
                   type="password"
-                  value={passcode}
-                  onChange={(e) => setPasscode(e.target.value)}
-                  placeholder="Enter admin passcode"
+                  value={passkey}
+                  onChange={(e) => setPasskey(e.target.value)}
+                  placeholder="Enter admin passkey"
+                  autoComplete={mode === 'setup' ? 'new-password' : 'current-password'}
                   autoFocus
                   required
-                  className="w-full rounded-md border border-[#E5E5E2] bg-[#F6F6F3] py-2.5 pl-9 pr-3 text-sm text-[#202124] focus:border-[#3478F6] focus:bg-white focus:outline-none"
+                  minLength={mode === 'setup' ? MIN_PASSKEY_LENGTH : undefined}
+                  className={`${inputClass} pl-9`}
                 />
               </div>
-              {error && <p className="mt-1.5 text-xs text-red-600">{error}</p>}
             </div>
+
+            {mode === 'setup' && (
+              <div>
+                <label htmlFor="admin-passkey-confirm" className="block text-xs font-medium text-[#202124]">
+                  Confirm Passkey
+                </label>
+                <input
+                  id="admin-passkey-confirm"
+                  type="password"
+                  value={confirmPasskey}
+                  onChange={(e) => setConfirmPasskey(e.target.value)}
+                  autoComplete="new-password"
+                  required
+                  className={`mt-1.5 ${inputClass}`}
+                />
+              </div>
+            )}
+
+            {mode !== 'passkey' && (
+              <>
+                <div>
+                  <label htmlFor="admin-token" className="block text-xs font-medium text-[#202124]">
+                    GitHub Token
+                  </label>
+                  <input
+                    id="admin-token"
+                    type="password"
+                    value={token}
+                    onChange={(e) => setToken(e.target.value)}
+                    placeholder="github_pat_…"
+                    autoComplete="off"
+                    required
+                    className={`mt-1.5 ${inputClass} font-mono text-xs`}
+                  />
+                  <p className="mt-1.5 text-[11px] leading-relaxed text-[#777777]">
+                    Fine-grained token for <strong className="text-[#202124]">{REPO_LABEL}</strong> with{' '}
+                    <em>Contents: Read and write</em> (and <em>Actions: Read</em> to see deploy status).{' '}
+                    <a
+                      href="https://github.com/settings/personal-access-tokens/new"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-medium text-[#3478F6] hover:underline"
+                    >
+                      Create one on GitHub
+                    </a>
+                  </p>
+                </div>
+
+                <label className="flex items-start gap-2 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={remember}
+                    onChange={(e) => setRemember(e.target.checked)}
+                    className="mt-0.5 h-4 w-4 rounded border-[#E5E5E2] accent-[#3478F6]"
+                  />
+                  <span className="text-xs leading-relaxed text-[#202124]">
+                    Remember this device. The token is stored encrypted with the passkey, so next time you only need the passkey. Don't use this on shared computers.
+                  </span>
+                </label>
+              </>
+            )}
+
+            {error && <p className="text-xs text-red-600">{error}</p>}
 
             <button
               type="submit"
               disabled={verifying}
               className="w-full rounded-md bg-[#202124] px-4 py-2.5 text-xs font-semibold tracking-wide text-white hover:bg-[#333539] disabled:opacity-50 transition-colors cursor-pointer"
             >
-              {verifying ? 'Verifying…' : 'Unlock Admin Portal'}
+              {verifying
+                ? 'Checking…'
+                : mode === 'setup'
+                ? 'Create Passkey & Unlock'
+                : 'Unlock Admin Portal'}
             </button>
           </form>
 
-          {isUsingDefaultPasscode() && (
-            <div className="mt-5 rounded-md border border-[#E5E5E2] bg-[#F6F6F3] p-3 text-[11px] text-[#777777]">
-              <span className="font-semibold text-[#202124]">First-time setup passcode:</span>{' '}
-              <code className="rounded bg-white px-1.5 py-0.5 font-mono text-[#202124] border border-[#E5E5E2]">
-                {DEFAULT_ADMIN_PASSCODE}
-              </code>{' '}
-              — change this in Settings after signing in.
-            </div>
+          {mode === 'passkey' && (
+            <button
+              type="button"
+              onClick={() => {
+                setMode('token');
+                setError('');
+              }}
+              className="mt-4 w-full text-center text-[11px] font-medium text-[#777777] hover:text-[#202124] cursor-pointer"
+            >
+              Sign in with a GitHub token instead
+            </button>
+          )}
+          {mode === 'setup' && (
+            <button
+              type="button"
+              onClick={() => {
+                setMode('token');
+                setError('');
+              }}
+              className="mt-4 w-full text-center text-[11px] font-medium text-[#777777] hover:text-[#202124] cursor-pointer"
+            >
+              Back to sign in
+            </button>
           )}
 
           <div className="mt-5 border-t border-[#E5E5E2] pt-4 text-center">
@@ -116,6 +243,15 @@ export function AdminLayout({ children }: AdminLayoutProps) {
       </div>
     );
   }
+
+  return <>{children}</>;
+}
+
+export function AdminLayout({ children }: AdminLayoutProps) {
+  const handleLock = () => {
+    lockAdminSession();
+    window.dispatchEvent(new Event(LOCK_EVENT));
+  };
 
   return (
     <div className="min-h-screen bg-[#F6F6F3] text-[#202124] flex flex-col">

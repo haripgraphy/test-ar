@@ -53,7 +53,4 @@ export interface ProductInput {
 export interface AppSettings {
   defaultUnit: DimensionUnit;
   companyName: string;
-  githubOwner: string;
-  githubRepo: string;
-  githubBranch: string;
 }
