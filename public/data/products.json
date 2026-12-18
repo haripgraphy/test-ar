@@ -1,5 +1,30 @@
 [
   {
+    "product_id": "TM-3",
+    "product_name": "Sony Walkman",
+    "description": "Custom manufactured 3D product.",
+    "model_glb": "./models/tm-3-mxskccxp.glb",
+    "model_usdz": "",
+    "thumbnail": "./thumbnails/tm-3-mxskccxp.png",
+    "dimensions": {
+      "height": 0.0704,
+      "width": 0.1617,
+      "depth": 0.0336,
+      "unit": "metres"
+    },
+    "display_unit": "cm",
+    "model_scale": 7,
+    "dimensions_confirmed": true,
+    "material": "Custom Material",
+    "finish": "Standard Finish",
+    "category": "Custom Prototypes",
+    "published": true,
+    "model_file_name": "sony_tcm3.glb",
+    "model_file_size": 4815148,
+    "usdz_file_name": "",
+    "updated_at": "2026-12-18T05:44:16.230Z"
+  },
+  {
     "product_id": "2",
     "product_name": "Engne",
     "description": "Custom manufactured 3D product.",
