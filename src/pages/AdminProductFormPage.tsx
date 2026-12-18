@@ -342,7 +342,9 @@ export function AdminProductFormPage() {
   if (loadingExisting) {
     return (
       <AdminLayout>
-        <div className="py-20 text-center text-xs text-[#777777]">Loading product record…</div>
+        <div className="py-20 text-center text-xs font-semibold uppercase tracking-[0.14em] text-[#767676]">
+          Loading product record…
+        </div>
       </AdminLayout>
     );
   }
@@ -350,11 +352,11 @@ export function AdminProductFormPage() {
   if (notFound) {
     return (
       <AdminLayout>
-        <div className="rounded-lg border border-[#E5E5E2] bg-white p-10 text-center">
-          <p className="text-sm font-semibold text-[#202124]">Product not found</p>
+        <div className="rounded-[18px] border border-[#DDDDDD] bg-white p-10 text-center leroc-card">
+          <p className="text-sm font-semibold text-[#131313]">Product not found</p>
           <Link
             to="/studio-admin"
-            className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-[#3478F6]"
+            className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#385eaa] hover:underline"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Product Library</span>
@@ -370,15 +372,15 @@ export function AdminProductFormPage() {
         <div>
           <Link
             to="/studio-admin"
-            className="inline-flex items-center gap-1 text-xs font-medium text-[#777777] hover:text-[#202124]"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#767676] hover:text-[#131313]"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Product Library</span>
           </Link>
-          <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#202124]">
+          <h1 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-[#131313]">
             {isEdit ? `Manage ${name || refId}` : 'Upload New 3D Product'}
           </h1>
-          <p className="mt-0.5 text-sm text-[#777777]">
+          <p className="mt-1 text-sm text-[#767676]">
             {isEdit
               ? 'Update specifications, replace 3D assets, adjust the model scale, or control publishing status.'
               : 'Upload a GLB/glTF model, check its real size and scale, and publish a client AR link.'}
@@ -390,7 +392,7 @@ export function AdminProductFormPage() {
             <button
               type="button"
               onClick={() => setPublished((p) => !p)}
-              className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-2 text-xs font-medium cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold cursor-pointer ${
                 published
                   ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
                   : 'border-amber-200 bg-amber-50 text-amber-700'
@@ -402,7 +404,7 @@ export function AdminProductFormPage() {
             <button
               type="button"
               onClick={() => setDeleteDialogOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-md border border-red-200 bg-white px-3 py-2 text-xs font-medium text-red-600 hover:bg-red-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#d92d27]/30 bg-white px-4 py-2 text-xs font-semibold text-[#d92d27] hover:bg-[#d92d27]/10 cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
               <span>Delete</span>
@@ -415,10 +417,12 @@ export function AdminProductFormPage() {
         {/* Left Column: Form Inputs */}
         <div className="space-y-6 lg:col-span-6 min-w-0">
           {/* Section 1: 3D Asset Upload */}
-          <section className="rounded-lg border border-[#E5E5E2] bg-white p-5 sm:p-6">
-            <h2 className="text-sm font-semibold text-[#202124]">1. 3D Model Files</h2>
-            <p className="mt-1 text-xs text-[#777777]">
-              Primary format: <strong className="text-[#202124]">.GLB</strong> or <strong className="text-[#202124]">.glTF</strong>. Optional Apple AR format: <strong className="text-[#202124]">.USDZ</strong>.
+          <section className="rounded-[18px] border border-[#DDDDDD] bg-white p-6 leroc-card">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-[#131313]">
+              1. 3D Model Files
+            </h2>
+            <p className="mt-1 text-xs text-[#767676]">
+              Primary format: <strong className="text-[#131313]">.GLB</strong> or <strong className="text-[#131313]">.glTF</strong>. Optional Apple AR format: <strong className="text-[#131313]">.USDZ</strong>.
             </p>
 
             {/* GLB Dropzone */}
@@ -444,28 +448,28 @@ export function AdminProductFormPage() {
                     const file = e.dataTransfer.files?.[0];
                     if (file) handleGlbFile(file);
                   }}
-                  className="flex w-full flex-col items-center justify-center rounded-lg border-2 border-dashed border-[#E5E5E2] bg-[#F6F6F3] px-4 py-8 text-center hover:border-[#3478F6] transition-colors cursor-pointer"
+                  className="flex w-full flex-col items-center justify-center rounded-[14px] border-2 border-dashed border-[#CCCCCC] bg-[#F5F5F5] px-4 py-8 text-center hover:border-[#385eaa] transition-colors cursor-pointer"
                 >
-                  <Upload className="h-7 w-7 text-[#3478F6] stroke-[1.6]" />
-                  <span className="mt-2 text-xs font-semibold text-[#202124]">
+                  <Upload className="h-7 w-7 text-[#385eaa] stroke-[1.6]" />
+                  <span className="mt-2 text-xs font-semibold text-[#131313]">
                     Click to select or drag &amp; drop GLB / glTF file
                   </span>
-                  <span className="mt-1 text-[11px] text-[#777777]">
+                  <span className="mt-1 text-[11px] text-[#767676]">
                     Loads immediately into the interactive 3D studio preview
                   </span>
                 </button>
               ) : (
-                <div className="rounded-md border border-[#E5E5E2] bg-[#F6F6F3] p-3.5">
+                <div className="rounded-[12px] border border-[#DDDDDD] bg-[#F5F5F5] p-3.5">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-start gap-2.5 min-w-0">
-                      <FileBox className="mt-0.5 h-5 w-5 shrink-0 text-[#3478F6]" />
+                      <FileBox className="mt-0.5 h-5 w-5 shrink-0 text-[#385eaa]" />
                       <div className="min-w-0">
-                        <p className="truncate text-xs font-semibold text-[#202124]">
+                        <p className="truncate text-xs font-semibold text-[#131313]">
                           {modelFileName || 'model.glb'}
                         </p>
-                        <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[11px] text-[#777777]">
+                        <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[11px] text-[#767676]">
                           <span>{formatFileSize(modelFileSize)}</span>
-                          <span className="inline-flex items-center gap-1 text-emerald-700 font-medium">
+                          <span className="inline-flex items-center gap-1 text-emerald-700 font-semibold">
                             <CheckCircle2 className="w-3 h-3" />
                             Loaded &amp; Ready
                           </span>
@@ -477,7 +481,7 @@ export function AdminProductFormPage() {
                       <button
                         type="button"
                         onClick={() => glbInputRef.current?.click()}
-                        className="inline-flex items-center gap-1 rounded border border-[#E5E5E2] bg-white px-2.5 py-1 text-[11px] font-medium text-[#202124] hover:bg-[#EFEFE9] cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-full border border-[#CCCCCC] bg-white px-3 py-1 text-[11px] font-semibold text-[#131313] hover:border-[#131313] cursor-pointer"
                       >
                         <RefreshCw className="w-3 h-3" />
                         <span>Replace</span>
@@ -490,7 +494,7 @@ export function AdminProductFormPage() {
                           setModelFileSize(undefined);
                           setMeasuredDims(null);
                         }}
-                        className="rounded border border-[#E5E5E2] bg-white p-1 text-[#777777] hover:text-red-600 cursor-pointer"
+                        className="rounded-full border border-[#CCCCCC] bg-white p-1.5 text-[#767676] hover:text-[#d92d27] cursor-pointer"
                         title="Remove 3D model"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -501,10 +505,10 @@ export function AdminProductFormPage() {
               )}
 
               {modelUploading && (
-                <p className="mt-2 text-xs text-[#3478F6]">Processing 3D model file…</p>
+                <p className="mt-2 text-xs text-[#385eaa]">Processing 3D model file…</p>
               )}
               {modelError && (
-                <p className="mt-2 flex items-center gap-1.5 text-xs text-red-600">
+                <p className="mt-2 flex items-center gap-1.5 text-xs text-[#d92d27]">
                   <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                   <span>{modelError}</span>
                 </p>
@@ -512,13 +516,13 @@ export function AdminProductFormPage() {
             </div>
 
             {/* Optional USDZ Upload */}
-            <div className="mt-4 border-t border-[#E5E5E2] pt-4">
+            <div className="mt-4 border-t border-[#DDDDDD] pt-4">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <span className="text-xs font-medium text-[#202124]">
+                  <span className="text-xs font-semibold text-[#131313]">
                     Apple AR Quick Look (.USDZ) — Optional
                   </span>
-                  <p className="text-[11px] text-[#777777]">
+                  <p className="text-[11px] text-[#767676]">
                     Recommended for glass and transparent materials. If omitted, iPhones convert the GLB automatically, which can lose those effects.
                   </p>
                 </div>
@@ -534,7 +538,7 @@ export function AdminProductFormPage() {
                 />
                 {modelUsdz ? (
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[11px] font-medium text-emerald-700 truncate max-w-[140px]">
+                    <span className="text-[11px] font-semibold text-emerald-700 truncate max-w-[140px]">
                       {usdzFileName || 'Attached .usdz'}
                     </span>
                     <button
@@ -544,7 +548,7 @@ export function AdminProductFormPage() {
                         setUsdzFileName('');
                         setUsdzFileSize(undefined);
                       }}
-                      className="text-[11px] text-red-600 hover:underline cursor-pointer"
+                      className="text-[11px] font-semibold text-[#d92d27] hover:underline cursor-pointer"
                     >
                       Remove
                     </button>
@@ -553,23 +557,25 @@ export function AdminProductFormPage() {
                   <button
                     type="button"
                     onClick={() => usdzInputRef.current?.click()}
-                    className="rounded-md border border-[#E5E5E2] bg-white px-3 py-1.5 text-[11px] font-medium text-[#202124] hover:bg-[#F6F6F3] cursor-pointer"
+                    className="rounded-full border border-[#CCCCCC] bg-white px-3.5 py-1.5 text-[11px] font-semibold text-[#131313] hover:border-[#131313] cursor-pointer"
                   >
                     Attach .USDZ
                   </button>
                 )}
               </div>
-              {usdzError && <p className="mt-1.5 text-xs text-red-600">{usdzError}</p>}
+              {usdzError && <p className="mt-1.5 text-xs text-[#d92d27]">{usdzError}</p>}
             </div>
           </section>
 
           {/* Section 2: Product Identity & Specs */}
-          <section className="rounded-lg border border-[#E5E5E2] bg-white p-5 sm:p-6 space-y-4">
-            <h2 className="text-sm font-semibold text-[#202124]">2. Product Details</h2>
+          <section className="rounded-[18px] border border-[#DDDDDD] bg-white p-6 space-y-4 leroc-card">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-[#131313]">
+              2. Product Details
+            </h2>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="prod-name" className="block text-xs font-medium text-[#202124]">
+                <label htmlFor="prod-name" className="block text-xs font-semibold text-[#131313]">
                   Product Name *
                 </label>
                 <input
@@ -579,12 +585,12 @@ export function AdminProductFormPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Excellence Award 2026"
-                  className="mt-1 w-full rounded-md border border-[#E5E5E2] bg-[#F6F6F3] px-3 py-2 text-sm text-[#202124] focus:border-[#3478F6] focus:bg-white focus:outline-none"
+                  className="mt-1.5 w-full rounded-[8px] border border-[#CCCCCC] bg-[#F5F5F5] px-3.5 py-2 text-sm text-[#131313] focus:border-[#131313] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
-                <label htmlFor="prod-ref" className="block text-xs font-medium text-[#202124]">
+                <label htmlFor="prod-ref" className="block text-xs font-semibold text-[#131313]">
                   Reference ID *
                 </label>
                 <input
@@ -595,13 +601,13 @@ export function AdminProductFormPage() {
                   value={refId}
                   onChange={(e) => setRefId(e.target.value.toUpperCase().replace(/\s+/g, '_'))}
                   placeholder="TROPHY_005"
-                  className="mt-1 w-full rounded-md border border-[#E5E5E2] bg-[#F6F6F3] px-3 py-2 text-sm uppercase tabular-nums text-[#202124] disabled:opacity-60 focus:border-[#3478F6] focus:bg-white focus:outline-none"
+                  className="mt-1.5 w-full rounded-[8px] border border-[#CCCCCC] bg-[#F5F5F5] px-3.5 py-2 text-sm uppercase tabular-nums text-[#131313] disabled:opacity-60 focus:border-[#131313] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="prod-desc" className="block text-xs font-medium text-[#202124]">
+              <label htmlFor="prod-desc" className="block text-xs font-semibold text-[#131313]">
                 Product Description
               </label>
               <textarea
@@ -610,20 +616,20 @@ export function AdminProductFormPage() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Describe design details, craftsmanship, and client presentation notes…"
-                className="mt-1 w-full rounded-md border border-[#E5E5E2] bg-[#F6F6F3] px-3 py-2 text-sm text-[#202124] focus:border-[#3478F6] focus:bg-white focus:outline-none"
+                className="mt-1.5 w-full rounded-[8px] border border-[#CCCCCC] bg-[#F5F5F5] px-3.5 py-2 text-sm text-[#131313] focus:border-[#131313] focus:bg-white focus:outline-none"
               />
             </div>
 
             <div className="grid gap-4 sm:grid-cols-3">
               <div>
-                <label htmlFor="prod-cat" className="block text-xs font-medium text-[#202124]">
+                <label htmlFor="prod-cat" className="block text-xs font-semibold text-[#131313]">
                   Category
                 </label>
                 <select
                   id="prod-cat"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="mt-1 w-full rounded-md border border-[#E5E5E2] bg-[#F6F6F3] px-3 py-2 text-sm text-[#202124] focus:border-[#3478F6] focus:bg-white focus:outline-none"
+                  className="mt-1.5 w-full rounded-[8px] border border-[#CCCCCC] bg-[#F5F5F5] px-3 py-2 text-sm text-[#131313] focus:border-[#131313] focus:bg-white focus:outline-none"
                 >
                   {CATEGORY_OPTIONS.map((c) => (
                     <option key={c} value={c}>
@@ -634,7 +640,7 @@ export function AdminProductFormPage() {
               </div>
 
               <div>
-                <label htmlFor="prod-mat" className="block text-xs font-medium text-[#202124]">
+                <label htmlFor="prod-mat" className="block text-xs font-semibold text-[#131313]">
                   Material
                 </label>
                 <input
@@ -643,12 +649,12 @@ export function AdminProductFormPage() {
                   value={material}
                   onChange={(e) => setMaterial(e.target.value)}
                   placeholder="Metal and Acrylic"
-                  className="mt-1 w-full rounded-md border border-[#E5E5E2] bg-[#F6F6F3] px-3 py-2 text-sm text-[#202124] focus:border-[#3478F6] focus:bg-white focus:outline-none"
+                  className="mt-1.5 w-full rounded-[8px] border border-[#CCCCCC] bg-[#F5F5F5] px-3.5 py-2 text-sm text-[#131313] focus:border-[#131313] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
-                <label htmlFor="prod-finish" className="block text-xs font-medium text-[#202124]">
+                <label htmlFor="prod-finish" className="block text-xs font-semibold text-[#131313]">
                   Surface Finish
                 </label>
                 <input
@@ -657,42 +663,44 @@ export function AdminProductFormPage() {
                   value={finish}
                   onChange={(e) => setFinish(e.target.value)}
                   placeholder="Brushed Gold"
-                  className="mt-1 w-full rounded-md border border-[#E5E5E2] bg-[#F6F6F3] px-3 py-2 text-sm text-[#202124] focus:border-[#3478F6] focus:bg-white focus:outline-none"
+                  className="mt-1.5 w-full rounded-[8px] border border-[#CCCCCC] bg-[#F5F5F5] px-3.5 py-2 text-sm text-[#131313] focus:border-[#131313] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
           </section>
 
           {/* Section 3: Size (measured from the model) & Scale */}
-          <section className="rounded-lg border border-[#E5E5E2] bg-white p-5 sm:p-6 space-y-4">
+          <section className="rounded-[18px] border border-[#DDDDDD] bg-white p-6 space-y-4 leroc-card">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Ruler className="w-4 h-4 text-[#3478F6]" />
-                <h2 className="text-sm font-semibold text-[#202124]">
+                <Ruler className="w-4 h-4 text-[#385eaa]" />
+                <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-[#131313]">
                   3. Size &amp; AR Scale
                 </h2>
               </div>
             </div>
 
-            <div className="rounded-md border border-[#E5E5E2] bg-[#F6F6F3] px-3.5 py-3">
-              <p className="text-[11px] font-medium uppercase tracking-wide text-[#777777]">Actual size (measured from the 3D model)</p>
-              <p className="mt-1 text-sm font-semibold tabular-nums text-[#202124]">
+            <div className="rounded-[12px] border border-[#DDDDDD] bg-[#F5F5F5] px-4 py-3.5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#767676]">
+                Actual size (measured from the 3D model)
+              </p>
+              <p className="mt-1 text-sm font-semibold tabular-nums text-[#131313]">
                 {measuredDims
                   ? `${fromMetres(measuredDims.height, unit)} (H) × ${fromMetres(measuredDims.width, unit)} (W) × ${fromMetres(measuredDims.depth, unit)} (D) ${unit}`
                   : modelGlb
                     ? 'Measuring… wait for the 3D preview to load.'
                     : 'Upload a 3D model to measure its size.'}
               </p>
-              <p className="mt-1 text-[11px] text-[#777777]">
+              <p className="mt-1 text-[11px] text-[#767676]">
                 This is what clients see on the product card and in AR. Change the scale multiplier below if the size is wrong.
               </p>
             </div>
 
             {/* Scale Adjustment for Imported GLB */}
-            <div className="rounded-md border border-[#E5E5E2] bg-[#F6F6F3] p-3.5 space-y-2.5">
+            <div className="rounded-[12px] border border-[#DDDDDD] bg-[#F5F5F5] p-3.5 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#202124]">
-                  <Scale className="w-3.5 h-3.5 text-[#3478F6]" />
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#131313]">
+                  <Scale className="w-3.5 h-3.5 text-[#385eaa]" />
                   Model Scale Multiplier
                 </span>
               </div>
@@ -704,26 +712,26 @@ export function AdminProductFormPage() {
                   min="0.0001"
                   value={modelScale}
                   onChange={(e) => setModelScale(Math.max(0.0001, parseFloat(e.target.value) || 1))}
-                  className="w-28 rounded border border-[#E5E5E2] bg-white px-2.5 py-1.5 text-xs tabular-nums text-[#202124]"
+                  className="w-28 rounded-[8px] border border-[#CCCCCC] bg-white px-2.5 py-1.5 text-xs tabular-nums text-[#131313]"
                 />
                 <button
                   type="button"
                   onClick={() => setModelScale(1)}
-                  className="rounded border border-[#E5E5E2] bg-white px-2 py-1 text-[11px] font-medium text-[#202124] hover:bg-[#EFEFE9] cursor-pointer"
+                  className="rounded-full border border-[#CCCCCC] bg-white px-3 py-1 text-[11px] font-semibold text-[#131313] hover:border-[#131313] cursor-pointer"
                 >
                   1× (m)
                 </button>
                 <button
                   type="button"
                   onClick={() => setModelScale(0.01)}
-                  className="rounded border border-[#E5E5E2] bg-white px-2 py-1 text-[11px] font-medium text-[#202124] hover:bg-[#EFEFE9] cursor-pointer"
+                  className="rounded-full border border-[#CCCCCC] bg-white px-3 py-1 text-[11px] font-semibold text-[#131313] hover:border-[#131313] cursor-pointer"
                 >
                   0.01× (cm→m)
                 </button>
                 <button
                   type="button"
                   onClick={() => setModelScale(0.001)}
-                  className="rounded border border-[#E5E5E2] bg-white px-2 py-1 text-[11px] font-medium text-[#202124] hover:bg-[#EFEFE9] cursor-pointer"
+                  className="rounded-full border border-[#CCCCCC] bg-white px-3 py-1 text-[11px] font-semibold text-[#131313] hover:border-[#131313] cursor-pointer"
                 >
                   0.001× (mm→m)
                 </button>
@@ -732,9 +740,11 @@ export function AdminProductFormPage() {
           </section>
 
           {/* Section 4: Thumbnail */}
-          <section className="rounded-lg border border-[#E5E5E2] bg-white p-5 sm:p-6">
-            <h2 className="text-sm font-semibold text-[#202124]">4. Product Thumbnail</h2>
-            <p className="mt-1 text-xs text-[#777777]">
+          <section className="rounded-[18px] border border-[#DDDDDD] bg-white p-6 leroc-card">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-[#131313]">
+              4. Product Thumbnail
+            </h2>
+            <p className="mt-1 text-xs text-[#767676]">
               Upload an image or capture a studio snapshot directly from the 3D preview.
             </p>
 
@@ -750,7 +760,7 @@ export function AdminProductFormPage() {
             />
 
             <div className="mt-4 flex items-center gap-4">
-              <div className="h-24 w-32 shrink-0 overflow-hidden rounded-md border border-[#E5E5E2] bg-[#F6F6F3]">
+              <div className="h-24 w-32 shrink-0 overflow-hidden rounded-[12px] border border-[#DDDDDD] bg-[#F5F5F5]">
                 <AssetImage
                   src={thumbnail}
                   alt="Product thumbnail preview"
@@ -762,7 +772,7 @@ export function AdminProductFormPage() {
                 <button
                   type="button"
                   onClick={() => thumbInputRef.current?.click()}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-[#E5E5E2] bg-white px-3 py-2 text-xs font-medium text-[#202124] hover:bg-[#F6F6F3] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#CCCCCC] bg-white px-4 py-2 text-xs font-semibold text-[#131313] hover:border-[#131313] hover:bg-[#F5F5F5] cursor-pointer"
                 >
                   <ImageIcon className="w-3.5 h-3.5" />
                   <span>Upload Image</span>
@@ -771,26 +781,26 @@ export function AdminProductFormPage() {
                   <button
                     type="button"
                     onClick={handleCaptureThumbnailFrom3D}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-[#E5E5E2] bg-[#F6F6F3] px-3 py-2 text-xs font-medium text-[#202124] hover:bg-[#ECECE7] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#DDDDDD] bg-[#F5F5F5] px-4 py-2 text-xs font-semibold text-[#131313] hover:border-[#131313] cursor-pointer"
                   >
-                    <Camera className="w-3.5 h-3.5 text-[#3478F6]" />
+                    <Camera className="w-3.5 h-3.5 text-[#385eaa]" />
                     <span>Capture from 3D</span>
                   </button>
                 )}
               </div>
             </div>
-            {thumbError && <p className="mt-2 text-xs text-red-600">{thumbError}</p>}
+            {thumbError && <p className="mt-2 text-xs text-[#d92d27]">{thumbError}</p>}
           </section>
 
           {formError && (
-            <div className="flex items-center gap-2 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
+            <div className="flex items-center gap-2 rounded-[12px] border border-[#d92d27]/30 bg-[#d92d27]/10 px-4 py-3 text-xs font-medium text-[#d92d27]">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{formError}</span>
             </div>
           )}
 
           {saveStatus && (
-            <div className="rounded-md border border-[#3478F6]/30 bg-[#3478F6]/5 px-4 py-3 text-xs text-[#202124]">
+            <div className="rounded-[12px] border border-[#385eaa]/30 bg-[#385eaa]/5 px-4 py-3 text-xs font-medium text-[#131313]">
               {saveStatus} Keep this page open until it finishes.
             </div>
           )}
@@ -801,14 +811,14 @@ export function AdminProductFormPage() {
               type="button"
               disabled={saving}
               onClick={() => submitProduct(false)}
-              className="rounded-md border border-[#E5E5E2] bg-white px-4 py-2.5 text-xs font-semibold text-[#202124] hover:bg-[#F6F6F3] disabled:opacity-50 cursor-pointer"
+              className="rounded-full border border-[#CCCCCC] bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.06em] text-[#131313] hover:border-[#131313] hover:bg-[#F5F5F5] disabled:opacity-50 cursor-pointer"
             >
               Save as Draft
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="rounded-md bg-[#3478F6] px-6 py-2.5 text-xs font-semibold tracking-wide text-white hover:bg-[#2567E3] disabled:opacity-50 cursor-pointer"
+              className="rounded-full bg-[#131313] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.08em] text-white hover:bg-[#385eaa] disabled:opacity-50 transition-colors cursor-pointer"
             >
               {saving
                 ? 'Saving…'
@@ -821,12 +831,12 @@ export function AdminProductFormPage() {
 
         {/* Right Column: Live Interactive 3D Preview */}
         <div className="lg:col-span-6 min-w-0">
-          <div className="lg:sticky lg:top-22 space-y-3">
+          <div className="lg:sticky lg:top-24 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#777777]">
+              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#767676]">
                 Live 3D &amp; Scale Preview
               </span>
-              <span className="text-xs text-[#777777] tabular-nums">
+              <span className="text-xs font-semibold text-[#131313] tabular-nums">
                 Scale: {modelScale}×
               </span>
             </div>
@@ -843,12 +853,12 @@ export function AdminProductFormPage() {
                 }}
               />
             ) : (
-              <div className="flex h-[420px] sm:h-[520px] flex-col items-center justify-center rounded-lg border border-[#E5E5E2] bg-white p-8 text-center">
-                <FileBox className="h-10 w-10 text-[#777777] stroke-[1.4]" />
-                <p className="mt-3 text-sm font-medium text-[#202124]">
+              <div className="flex h-[420px] sm:h-[520px] flex-col items-center justify-center rounded-[18px] border border-[#DDDDDD] bg-white p-8 text-center leroc-card">
+                <FileBox className="h-10 w-10 text-[#999999] stroke-[1.4]" />
+                <p className="mt-3 text-sm font-semibold text-[#131313]">
                   No 3D Model Loaded Yet
                 </p>
-                <p className="mt-1 max-w-xs text-xs text-[#777777]">
+                <p className="mt-1 max-w-xs text-xs text-[#767676]">
                   Upload a .glb or .gltf file on the left to inspect geometry, lighting, and physical dimension hotspots.
                 </p>
               </div>

@@ -29,7 +29,7 @@ export function AssetImage({ src, alt, className = '' }: AssetImageProps) {
 
   if (!resolved || errored) {
     return (
-      <div className={`flex items-center justify-center bg-[#EFEFE9] text-[#777777] ${className}`}>
+      <div className={`flex items-center justify-center bg-[#F5F5F5] text-[#999999] ${className}`}>
         <Box className="w-8 h-8 stroke-[1.5]" />
       </div>
     );

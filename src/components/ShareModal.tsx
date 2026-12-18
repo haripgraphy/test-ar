@@ -19,7 +19,7 @@ export function ShareModal({ product, onClose }: ShareModalProps) {
     QRCode.toDataURL(shareUrl, {
       width: 512,
       margin: 2,
-      color: { dark: '#202124', light: '#FFFFFF' },
+      color: { dark: '#131313', light: '#FFFFFF' },
     })
       .then(setQrDataUrl)
       .catch(() => setQrDataUrl(''));
@@ -54,32 +54,32 @@ export function ShareModal({ product, onClose }: ShareModalProps) {
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    ctx.strokeStyle = '#E5E5E2';
+    ctx.strokeStyle = '#DDDDDD';
     ctx.lineWidth = 2;
     ctx.strokeRect(16, 16, canvas.width - 32, canvas.height - 32);
 
-    ctx.fillStyle = '#777777';
-    ctx.font = '600 18px Inter, system-ui, sans-serif';
+    ctx.fillStyle = '#767676';
+    ctx.font = '600 18px Archivo, system-ui, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('PRODUCT SPACE · 3D & AR VIEW', 300, 64);
 
     const img = new Image();
     img.onload = () => {
       ctx.drawImage(img, 90, 92, 420, 420);
-      ctx.fillStyle = '#202124';
-      ctx.font = '600 26px Inter, system-ui, sans-serif';
+      ctx.fillStyle = '#131313';
+      ctx.font = '600 26px Archivo, system-ui, sans-serif';
       ctx.fillText(product.product_name, 300, 560);
 
-      ctx.fillStyle = '#777777';
-      ctx.font = '500 18px Inter, system-ui, sans-serif';
+      ctx.fillStyle = '#767676';
+      ctx.font = '500 18px Archivo, system-ui, sans-serif';
       ctx.fillText(
         `${product.product_id} · ${formatDimensionsSummary(product.dimensions, product.display_unit)}`,
         300,
         598
       );
 
-      ctx.fillStyle = '#3478F6';
-      ctx.font = '500 15px Inter, system-ui, sans-serif';
+      ctx.fillStyle = '#385eaa';
+      ctx.font = '600 15px Archivo, system-ui, sans-serif';
       ctx.fillText('Scan with mobile camera to view in 3D & Actual-Size AR', 300, 646);
 
       const link = document.createElement('a');
@@ -105,21 +105,21 @@ export function ShareModal({ product, onClose }: ShareModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-[3px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="share-modal-title"
     >
-      <div className="w-full max-w-lg rounded-lg border border-[#E5E5E2] bg-white p-6 shadow-xl">
+      <div className="w-full max-w-lg rounded-[18px] border border-[#DDDDDD] bg-white p-6 sm:p-7 shadow-[0_24px_60px_rgba(0,0,0,0.24)]">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#3478F6]">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#385eaa]">
               Client Presentation Link
             </span>
-            <h2 id="share-modal-title" className="mt-0.5 text-lg font-semibold text-[#202124]">
+            <h2 id="share-modal-title" className="mt-1 text-xl font-semibold tracking-tight text-[#131313]">
               Share {product.product_name}
             </h2>
-            <p className="text-xs text-[#777777] tabular-nums">
+            <p className="mt-0.5 text-xs text-[#767676] tabular-nums">
               {product.product_id} · {formatDimensionsSummary(product.dimensions, product.display_unit)}
             </p>
           </div>
@@ -127,7 +127,7 @@ export function ShareModal({ product, onClose }: ShareModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close share dialog"
-            className="rounded p-1 text-[#777777] hover:bg-[#F6F6F3] hover:text-[#202124] cursor-pointer"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DDDDDD] text-[#767676] hover:border-[#131313] hover:text-[#131313] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -135,22 +135,22 @@ export function ShareModal({ product, onClose }: ShareModalProps) {
 
         {/* Shareable URL + Copy */}
         <div className="mt-5">
-          <label htmlFor="share-product-url" className="block text-xs font-medium text-[#202124]">
+          <label htmlFor="share-product-url" className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#131313]">
             Unique Client URL
           </label>
-          <div className="mt-1.5 flex items-center gap-2">
+          <div className="mt-2 flex items-center gap-2">
             <input
               id="share-product-url"
               type="text"
               readOnly
               value={shareUrl}
               onFocus={(e) => e.target.select()}
-              className="w-full rounded-md border border-[#E5E5E2] bg-[#F6F6F3] px-3 py-2 text-xs text-[#202124] focus:border-[#3478F6] focus:outline-none"
+              className="w-full rounded-[8px] border border-[#CCCCCC] bg-[#F5F5F5] px-3.5 py-2.5 text-xs text-[#131313] focus:border-[#131313] focus:bg-white focus:outline-none"
             />
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-[#202124] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#333539] transition-colors cursor-pointer"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#131313] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.06em] text-white hover:bg-[#385eaa] transition-colors cursor-pointer"
             >
               {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? 'Copied' : 'Copy'}</span>
@@ -159,24 +159,24 @@ export function ShareModal({ product, onClose }: ShareModalProps) {
         </div>
 
         {/* QR Code */}
-        <div className="mt-5 flex flex-col sm:flex-row items-center gap-5 rounded-lg border border-[#E5E5E2] bg-[#F6F6F3] p-4">
-          <div className="shrink-0 rounded-md border border-[#E5E5E2] bg-white p-2.5">
+        <div className="mt-5 flex flex-col sm:flex-row items-center gap-5 rounded-[14px] border border-[#DDDDDD] bg-[#F5F5F5] p-4">
+          <div className="shrink-0 rounded-[12px] border border-[#DDDDDD] bg-white p-2.5 shadow-xs">
             {qrDataUrl ? (
               <img src={qrDataUrl} alt={`QR Code for ${product.product_id}`} className="h-36 w-36" />
             ) : (
-              <div className="h-36 w-36 animate-pulse bg-[#EFEFE9]" />
+              <div className="h-36 w-36 animate-pulse rounded bg-[#EBEBEB]" />
             )}
           </div>
           <div className="flex-1 text-center sm:text-left">
-            <h3 className="text-sm font-semibold text-[#202124]">Mobile AR QR Code</h3>
-            <p className="mt-1 text-xs leading-relaxed text-[#777777]">
+            <h3 className="text-sm font-semibold text-[#131313]">Mobile AR QR Code</h3>
+            <p className="mt-1 text-xs leading-relaxed text-[#767676]">
               Clients scan this code with their phone camera to open the product directly in 3D &amp; Actual-Size AR without installing an app.
             </p>
-            <div className="mt-3 flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            <div className="mt-3.5 flex flex-wrap items-center justify-center sm:justify-start gap-2">
               <button
                 type="button"
                 onClick={handleDownloadQr}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[#E5E5E2] bg-white px-3 py-1.5 text-xs font-medium text-[#202124] hover:bg-[#EFEFE9] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#CCCCCC] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#131313] hover:border-[#131313] transition-colors cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Download QR</span>
@@ -185,7 +185,7 @@ export function ShareModal({ product, onClose }: ShareModalProps) {
                 <button
                   type="button"
                   onClick={handleNativeShare}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-[#E5E5E2] bg-white px-3 py-1.5 text-xs font-medium text-[#202124] hover:bg-[#EFEFE9] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#CCCCCC] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#131313] hover:border-[#131313] transition-colors cursor-pointer"
                 >
                   <Share2 className="w-3.5 h-3.5" />
                   <span>Native Share</span>
@@ -196,15 +196,15 @@ export function ShareModal({ product, onClose }: ShareModalProps) {
         </div>
 
         {/* Client Page Preview Link */}
-        <div className="mt-5 flex items-center justify-between border-t border-[#E5E5E2] pt-4">
-          <span className="text-xs text-[#777777]">
+        <div className="mt-5 flex items-center justify-between border-t border-[#DDDDDD] pt-4">
+          <span className="text-xs text-[#767676]">
             {product.published ? 'Published & visible to clients' : 'Draft — publish before sharing externally'}
           </span>
           <a
             href={`#/product/${encodeURIComponent(product.product_id)}`}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#3478F6] hover:underline"
+            className="leroc-underline-btn text-xs font-semibold uppercase tracking-[0.06em] text-[#131313] hover:text-[#385eaa]"
           >
             <span>Open Client Preview</span>
             <ExternalLink className="w-3.5 h-3.5" />

@@ -217,7 +217,7 @@ export function ProductViewer3D({
     QRCode.toDataURL(url, {
       width: 240,
       margin: 2,
-      color: { dark: '#202124', light: '#FFFFFF' },
+      color: { dark: '#131313', light: '#FFFFFF' },
     })
       .then(setHandoffQrDataUrl)
       .catch(() => setHandoffQrDataUrl(''));
@@ -288,22 +288,22 @@ export function ProductViewer3D({
   return (
     <div
       ref={containerRef}
-      className={`relative w-full overflow-hidden rounded-lg border border-[#E5E5E2] bg-white flex flex-col ${
+      className={`relative w-full overflow-hidden rounded-[18px] border border-[#DDDDDD] bg-white leroc-card flex flex-col ${
         isFullscreen ? 'h-screen rounded-none border-0' : ''
       }`}
     >
       {/* Top Studio Header Bar inside Viewer */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E2] bg-[#FFFFFF] px-3 py-2.5 sm:px-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DDDDDD] bg-[#FFFFFF] px-4 py-3 sm:px-5">
         <div className="flex items-center gap-1.5">
           {(['free', 'front', 'side', 'back'] as CameraPreset[]).map((preset) => (
             <button
               key={preset}
               type="button"
               onClick={() => handlePresetChange(preset)}
-              className={`px-2.5 py-1 text-xs font-medium rounded transition-colors capitalize cursor-pointer ${
+              className={`px-3 py-1 text-xs font-semibold tracking-[0.04em] rounded-full transition-colors capitalize cursor-pointer ${
                 cameraPreset === preset
-                  ? 'bg-[#202124] text-white'
-                  : 'text-[#777777] hover:text-[#202124] hover:bg-[#F6F6F3]'
+                  ? 'bg-[#131313] text-white'
+                  : 'text-[#767676] hover:text-[#131313] hover:bg-[#F5F5F5]'
               }`}
             >
               {preset}
@@ -311,16 +311,16 @@ export function ProductViewer3D({
           ))}
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setShowDimensions((v) => !v)}
             aria-pressed={showDimensions}
             title="Toggle physical dimensions"
-            className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-medium border transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold border transition-colors cursor-pointer ${
               showDimensions
-                ? 'border-[#3478F6] bg-[#3478F6]/10 text-[#3478F6]'
-                : 'border-[#E5E5E2] bg-white text-[#202124] hover:bg-[#F6F6F3]'
+                ? 'border-[#385eaa] bg-[#385eaa]/10 text-[#385eaa]'
+                : 'border-[#CCCCCC] bg-white text-[#131313] hover:border-[#131313] hover:bg-[#F5F5F5]'
             }`}
           >
             <Ruler className="w-3.5 h-3.5" />
@@ -332,10 +332,10 @@ export function ProductViewer3D({
             onClick={() => setAutoRotate((v) => !v)}
             aria-pressed={autoRotate}
             title="Toggle auto-rotate"
-            className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-medium border transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold border transition-colors cursor-pointer ${
               autoRotate
-                ? 'border-[#202124] bg-[#202124] text-white'
-                : 'border-[#E5E5E2] bg-white text-[#202124] hover:bg-[#F6F6F3]'
+                ? 'border-[#131313] bg-[#131313] text-white'
+                : 'border-[#CCCCCC] bg-white text-[#131313] hover:border-[#131313] hover:bg-[#F5F5F5]'
             }`}
           >
             {autoRotate ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
@@ -349,7 +349,7 @@ export function ProductViewer3D({
         className={`relative w-full min-h-[380px] ${isFullscreen ? 'flex-1 h-full' : heightClass}`}
         style={{
           minHeight: isFullscreen ? undefined : '380px',
-          background: 'radial-gradient(circle at 50% 42%, #FFFFFF 0%, #F6F6F3 72%, #ECECE7 100%)',
+          background: 'radial-gradient(circle at 50% 42%, #FFFFFF 0%, #F5F5F5 72%, #EBEBEB 100%)',
         }}
       >
         {glbUrl && !loadError && (
@@ -415,14 +415,14 @@ export function ProductViewer3D({
             {/* WebXR AR DOM Overlay (shown on supported WebXR browsers during AR session) */}
             <div slot="ar-overlay" className="pointer-events-none fixed inset-0 flex flex-col justify-between p-4 sm:p-6">
               <div className="flex items-start justify-between gap-3">
-                <div className="pointer-events-auto rounded-lg border border-[#E5E5E2] bg-white/90 px-3.5 py-2.5 shadow-sm backdrop-blur-md">
+                <div className="pointer-events-auto rounded-[14px] border border-white/15 bg-[#131313]/90 px-4 py-2.5 text-white shadow-lg backdrop-blur-md">
                   <div className="flex items-center gap-2">
-                    <span className="inline-block h-2 w-2 rounded-full bg-[#3478F6]" />
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#202124]">
+                    <span className="inline-block h-2 w-2 rounded-full bg-[#d92d27]" />
+                    <span className="text-xs font-semibold uppercase tracking-[0.1em]">
                       {arScaleMode === 'fixed' ? 'Actual Size (1:1)' : 'Free Scale'}
                     </span>
                   </div>
-                  <p className="mt-0.5 text-xs text-[#777777] tabular-nums">
+                  <p className="mt-0.5 text-xs text-[#999999] tabular-nums">
                     {formatDimensionsSummary(product.dimensions, activeUnit)}
                   </p>
                 </div>
@@ -431,7 +431,7 @@ export function ProductViewer3D({
                   <button
                     type="button"
                     onClick={() => setArScaleMode((m) => (m === 'fixed' ? 'auto' : 'fixed'))}
-                    className="rounded-lg border border-[#E5E5E2] bg-white/90 px-3 py-2 text-xs font-medium text-[#202124] shadow-sm backdrop-blur-md"
+                    className="rounded-full border border-white/20 bg-[#131313]/90 px-4 py-2 text-xs font-semibold text-white shadow-lg backdrop-blur-md"
                   >
                     {arScaleMode === 'fixed' ? 'Lock: 1:1 Size' : 'Mode: Free Scale'}
                   </button>
@@ -439,7 +439,7 @@ export function ProductViewer3D({
               </div>
 
               <div className="flex flex-col items-center gap-2 pb-4">
-                <div className="rounded-full border border-[#E5E5E2] bg-white/92 px-4 py-2 text-xs font-medium text-[#202124] shadow-sm backdrop-blur-md">
+                <div className="rounded-full border border-white/15 bg-[#131313]/92 px-4 py-2 text-xs font-medium text-white shadow-lg backdrop-blur-md">
                   {arStatus === 'object-placed'
                     ? 'Placed at physical dimensions — walk around to inspect'
                     : 'Move phone slowly to detect a surface · Tap to place the product'}
@@ -451,9 +451,9 @@ export function ProductViewer3D({
 
         {/* Loading Overlay */}
         {isLoading && !loadError && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#F6F6F3]/80 backdrop-blur-[2px]">
-            <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#E5E5E2] border-t-[#3478F6]" />
-            <p className="mt-3 text-xs font-medium tracking-wide text-[#777777]">
+          <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#F5F5F5]/85 backdrop-blur-[2px]">
+            <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#DDDDDD] border-t-[#131313]" />
+            <p className="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#767676]">
               Loading 3D Studio Model…
             </p>
           </div>
@@ -461,10 +461,10 @@ export function ProductViewer3D({
 
         {/* Error Overlay */}
         {loadError && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-[#F6F6F3]">
-            <AlertCircle className="w-8 h-8 text-red-500 stroke-[1.5]" />
-            <p className="mt-2 text-sm font-medium text-[#202124]">{loadError}</p>
-            <p className="mt-1 text-xs text-[#777777]">
+          <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-[#F5F5F5]">
+            <AlertCircle className="w-8 h-8 text-[#d92d27] stroke-[1.5]" />
+            <p className="mt-2 text-sm font-semibold text-[#131313]">{loadError}</p>
+            <p className="mt-1 text-xs text-[#767676]">
               Upload a valid .glb or .gltf file in the Admin Portal to preview this product.
             </p>
           </div>
@@ -472,11 +472,11 @@ export function ProductViewer3D({
 
         {/* Bottom-left Physical Dimension Spec Badge (when Dimensions active) */}
         {showDimensions && !loadError && (
-          <div className="pointer-events-none absolute bottom-3 left-3 rounded-md border border-[#E5E5E2] bg-white/92 px-3 py-2 shadow-sm backdrop-blur-sm">
-            <div className="text-[10px] font-semibold uppercase tracking-wider text-[#777777]">
+          <div className="pointer-events-none absolute bottom-3 left-3 rounded-[12px] border border-[#DDDDDD] bg-white/95 px-3.5 py-2.5 shadow-sm backdrop-blur-sm">
+            <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#767676]">
               Physical Dimensions
             </div>
-            <div className="mt-0.5 text-xs font-semibold text-[#202124] tabular-nums">
+            <div className="mt-0.5 text-xs font-semibold text-[#131313] tabular-nums">
               {formatDimensionValue(product.dimensions.height, activeUnit)} (H) ×{' '}
               {formatDimensionValue(product.dimensions.width, activeUnit)} (W) ×{' '}
               {formatDimensionValue(product.dimensions.depth, activeUnit)} (D)
@@ -485,13 +485,13 @@ export function ProductViewer3D({
         )}
 
         {/* Bottom-right Compact Viewport Controls */}
-        <div className="absolute bottom-3 right-3 flex items-center gap-1 rounded-md border border-[#E5E5E2] bg-white/92 p-1 shadow-sm backdrop-blur-sm">
+        <div className="absolute bottom-3 right-3 flex items-center gap-1 rounded-full border border-[#DDDDDD] bg-white/95 p-1 shadow-sm backdrop-blur-sm">
           <button
             type="button"
             onClick={() => handleZoom(2)}
             title="Zoom in"
             aria-label="Zoom in"
-            className="p-1.5 rounded text-[#202124] hover:bg-[#F6F6F3] transition-colors cursor-pointer"
+            className="p-1.5 rounded-full text-[#131313] hover:bg-[#F5F5F5] transition-colors cursor-pointer"
           >
             <ZoomIn className="w-4 h-4" />
           </button>
@@ -500,17 +500,17 @@ export function ProductViewer3D({
             onClick={() => handleZoom(-2)}
             title="Zoom out"
             aria-label="Zoom out"
-            className="p-1.5 rounded text-[#202124] hover:bg-[#F6F6F3] transition-colors cursor-pointer"
+            className="p-1.5 rounded-full text-[#131313] hover:bg-[#F5F5F5] transition-colors cursor-pointer"
           >
             <ZoomOut className="w-4 h-4" />
           </button>
-          <div className="h-4 w-px bg-[#E5E5E2]" />
+          <div className="h-4 w-px bg-[#DDDDDD]" />
           <button
             type="button"
             onClick={handleResetCamera}
             title="Reset camera"
             aria-label="Reset camera"
-            className="p-1.5 rounded text-[#202124] hover:bg-[#F6F6F3] transition-colors cursor-pointer"
+            className="p-1.5 rounded-full text-[#131313] hover:bg-[#F5F5F5] transition-colors cursor-pointer"
           >
             <RotateCcw className="w-4 h-4" />
           </button>
@@ -519,7 +519,7 @@ export function ProductViewer3D({
             onClick={handleToggleFullscreen}
             title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
             aria-label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
-            className="p-1.5 rounded text-[#202124] hover:bg-[#F6F6F3] transition-colors cursor-pointer"
+            className="p-1.5 rounded-full text-[#131313] hover:bg-[#F5F5F5] transition-colors cursor-pointer"
           >
             {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
           </button>
@@ -527,8 +527,9 @@ export function ProductViewer3D({
 
         {/* Interaction Hint */}
         {!isLoading && !loadError && (
-          <div className="pointer-events-none absolute top-3 left-3 hidden sm:flex items-center gap-1.5 rounded-full border border-[#E5E5E2] bg-white/85 px-2.5 py-1 text-[11px] text-[#777777] backdrop-blur-sm">
-            <Box className="w-3 h-3 text-[#3478F6]" />
+          <div className="pointer-events-none absolute top-3.5 left-3.5 hidden sm:flex items-center gap-2 rounded-[30px] border border-[#DDDDDD] bg-white/95 px-3.5 py-1.5 text-[11px] font-medium text-[#131313] shadow-xs backdrop-blur-sm">
+            <span className="h-2 w-2 rounded-full bg-[#d92d27]" />
+            <Box className="w-3 h-3 text-[#385eaa]" />
             <span>Drag to rotate · Scroll or pinch to zoom</span>
           </div>
         )}
@@ -536,18 +537,18 @@ export function ProductViewer3D({
 
       {/* Bottom Action Footer (AR + Share + Scale Mode) */}
       {showArButton && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[#E5E5E2] bg-white px-4 py-3">
-          <div className="flex items-center gap-3 text-xs text-[#777777]">
-            <span className="inline-flex items-center gap-1.5 font-medium text-[#202124]">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#3478F6]" />
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[#DDDDDD] bg-white px-4 py-3.5 sm:px-5">
+          <div className="flex items-center gap-3 text-xs text-[#767676]">
+            <span className="inline-flex items-center gap-1.5 font-semibold text-[#131313]">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#385eaa]" />
               AR Scale:
             </span>
-            <div className="inline-flex rounded border border-[#E5E5E2] p-0.5 bg-[#F6F6F3]">
+            <div className="inline-flex rounded-full border border-[#DDDDDD] p-0.5 bg-[#F5F5F5]">
               <button
                 type="button"
                 onClick={() => setArScaleMode('fixed')}
-                className={`px-2 py-0.5 rounded text-[11px] font-medium transition-colors cursor-pointer ${
-                  arScaleMode === 'fixed' ? 'bg-white text-[#202124] shadow-xs' : 'text-[#777777]'
+                className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer ${
+                  arScaleMode === 'fixed' ? 'bg-[#131313] text-white' : 'text-[#767676] hover:text-[#131313]'
                 }`}
               >
                 Actual Size (1:1)
@@ -556,8 +557,8 @@ export function ProductViewer3D({
                 type="button"
                 onClick={() => setArScaleMode('auto')}
                 title="Allow manual pinch scaling in supported AR sessions"
-                className={`px-2 py-0.5 rounded text-[11px] font-medium transition-colors cursor-pointer ${
-                  arScaleMode === 'auto' ? 'bg-white text-[#202124] shadow-xs' : 'text-[#777777]'
+                className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer ${
+                  arScaleMode === 'auto' ? 'bg-[#131313] text-white' : 'text-[#767676] hover:text-[#131313]'
                 }`}
               >
                 Free Scale
@@ -565,12 +566,12 @@ export function ProductViewer3D({
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             {onShareClick && (
               <button
                 type="button"
                 onClick={onShareClick}
-                className="inline-flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-md border border-[#E5E5E2] bg-white px-4 py-2 text-xs font-semibold tracking-wide text-[#202124] hover:bg-[#F6F6F3] transition-colors cursor-pointer"
+                className="inline-flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-full border border-[#CCCCCC] bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#131313] hover:border-[#131313] hover:bg-[#F5F5F5] transition-colors cursor-pointer"
               >
                 <QrCode className="w-3.5 h-3.5" />
                 <span>SHARE PRODUCT</span>
@@ -580,7 +581,7 @@ export function ProductViewer3D({
               type="button"
               onClick={handleActivateAR}
               disabled={Boolean(loadError)}
-              className="inline-flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-md bg-[#3478F6] px-5 py-2 text-xs font-semibold tracking-wide text-white hover:bg-[#2567E3] disabled:opacity-50 transition-colors cursor-pointer"
+              className="inline-flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-full bg-[#131313] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.08em] text-white hover:bg-[#385eaa] disabled:opacity-50 transition-colors cursor-pointer"
             >
               <Scan className="w-4 h-4" />
               <span>VIEW IN AR</span>
@@ -592,22 +593,22 @@ export function ProductViewer3D({
       {/* Honest AR Compatibility & Mobile Handoff Modal */}
       {showArUnavailableModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-[3px]"
           role="dialog"
           aria-modal="true"
           aria-labelledby="ar-modal-title"
         >
-          <div className="w-full max-w-md rounded-lg border border-[#E5E5E2] bg-white p-6 shadow-xl">
+          <div className="w-full max-w-md rounded-[18px] border border-[#DDDDDD] bg-white p-6 sm:p-7 shadow-[0_24px_60px_rgba(0,0,0,0.24)]">
             <div className="flex items-start justify-between gap-4">
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-md bg-[#3478F6]/10 text-[#3478F6]">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#385eaa]/10 text-[#385eaa]">
                   <Smartphone className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 id="ar-modal-title" className="text-base font-semibold text-[#202124]">
+                  <h3 id="ar-modal-title" className="text-base font-semibold text-[#131313]">
                     Open on Mobile for Augmented Reality
                   </h3>
-                  <p className="text-xs text-[#777777]">
+                  <p className="text-xs text-[#767676]">
                     {arSupported
                       ? 'AR session could not start on this browser.'
                       : 'This browser does not support native AR surface placement.'}
@@ -617,28 +618,28 @@ export function ProductViewer3D({
               <button
                 type="button"
                 onClick={() => setShowArUnavailableModal(false)}
-                className="rounded p-1 text-[#777777] hover:bg-[#F6F6F3] hover:text-[#202124] cursor-pointer"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-[#DDDDDD] text-[#767676] hover:border-[#131313] hover:text-[#131313] cursor-pointer"
                 aria-label="Close"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="mt-4 rounded-md border border-[#E5E5E2] bg-[#F6F6F3] p-3.5 text-xs text-[#202124] space-y-1.5">
-              <p className="font-medium">Supported AR Environments (Actual Size 1:1):</p>
-              <ul className="space-y-1 text-[#777777]">
+            <div className="mt-4 rounded-[12px] border border-[#DDDDDD] bg-[#F5F5F5] p-3.5 text-xs text-[#131313] space-y-1.5">
+              <p className="font-semibold">Supported AR Environments (Actual Size 1:1):</p>
+              <ul className="space-y-1 text-[#767676]">
                 <li>
-                  • <span className="text-[#202124] font-medium">iPhone / iPad:</span> Safari (Apple AR Quick Look)
+                  • <span className="text-[#131313] font-medium">iPhone / iPad:</span> Safari (Apple AR Quick Look)
                   {platformHints.isIOS ? ' — detected iOS' : ''}
                 </li>
                 <li>
-                  • <span className="text-[#202124] font-medium">Android:</span> Chrome with Google Play Services for AR (Scene Viewer / WebXR)
+                  • <span className="text-[#131313] font-medium">Android:</span> Chrome with Google Play Services for AR (Scene Viewer / WebXR)
                   {platformHints.isAndroid ? ' — detected Android' : ''}
                 </li>
               </ul>
-              <p className="pt-1 text-[11px] text-[#777777]">
+              <p className="pt-1 text-[11px] text-[#767676]">
                 Configured physical size:{' '}
-                <span className="font-semibold text-[#202124] tabular-nums">
+                <span className="font-semibold text-[#131313] tabular-nums">
                   {formatDimensionsSummary(product.dimensions, activeUnit)}
                 </span>
               </p>
@@ -646,14 +647,14 @@ export function ProductViewer3D({
 
             {handoffQrDataUrl && (
               <div className="mt-5 flex flex-col items-center">
-                <div className="rounded-lg border border-[#E5E5E2] bg-white p-3">
+                <div className="rounded-[14px] border border-[#DDDDDD] bg-white p-3">
                   <img
                     src={handoffQrDataUrl}
                     alt={`QR code for ${product.product_name}`}
                     className="h-40 w-40"
                   />
                 </div>
-                <p className="mt-2 text-center text-xs text-[#777777]">
+                <p className="mt-2.5 text-center text-xs text-[#767676]">
                   Scan with your smartphone camera to open this product and place it in your room at actual size.
                 </p>
               </div>
@@ -663,7 +664,7 @@ export function ProductViewer3D({
               <button
                 type="button"
                 onClick={() => setShowArUnavailableModal(false)}
-                className="w-full rounded-md bg-[#202124] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#333539] transition-colors cursor-pointer"
+                className="w-full rounded-full bg-[#131313] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.08em] text-white hover:bg-[#385eaa] transition-colors cursor-pointer"
               >
                 Continue Exploring in 3D
               </button>

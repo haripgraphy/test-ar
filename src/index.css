@@ -2,25 +2,121 @@
 
 @layer base {
   :root {
-    --bg-primary: #F6F6F3;
-    --bg-secondary: #FFFFFF;
-    --text-primary: #202124;
-    --text-secondary: #777777;
-    --accent: #3478F6;
-    --border-subtle: #E5E5E2;
+    --bg-primary: #FFFFFF;
+    --bg-secondary: #F5F5F5;
+    --bg-dark: #131313;
+    --bg-dark-card: #191919;
+    --text-primary: #131313;
+    --text-secondary: #767676;
+    --text-muted: #999999;
+    --accent: #385eaa;
+    --accent-indigo: #4462ea;
+    --accent-coral: #d92d27;
+    --accent-amber: #d5960f;
+    --border-subtle: #DDDDDD;
+    --border-dark: rgba(255, 255, 255, 0.1);
   }
 
   html {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #F6F6F3;
-    color: #202124;
+    font-family: 'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #FFFFFF;
+    color: #131313;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
+}
+
+/* Leroc-inspired gradient text clip */
+.leroc-gradient-text {
+  background: linear-gradient(119deg, #385eaa 22%, #4462ea 46%, #131313 78%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.leroc-gradient-text-coral {
+  background: linear-gradient(119deg, #d92d27 20%, #e66925 48%, #131313 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Leroc signature partial-to-full 3px underline CTA */
+.leroc-underline-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-bottom: 6px;
+}
+
+.leroc-underline-btn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 50%;
+  height: 3px;
+  background-color: currentColor;
+  transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.leroc-underline-btn:hover::after,
+.group:hover .leroc-underline-btn::after {
+  width: 100%;
+}
+
+/* Leroc elevated card shadow */
+.leroc-card {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.leroc-card:hover {
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.09);
+}
+
+/* Subtle architectural wave / radial surface inspired by Leroc hero & .redBg */
+.leroc-hero-mesh {
+  background:
+    radial-gradient(ellipse 65% 55% at 88% 22%, rgba(68, 98, 234, 0.11) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 45% at 75% 75%, rgba(217, 45, 39, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 15% 85%, rgba(213, 150, 15, 0.06) 0%, transparent 60%);
+}
+
+.leroc-indigo-band {
+  background:
+    radial-gradient(circle at 18% 25%, rgba(255, 255, 255, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 82% 75%, rgba(217, 45, 39, 0.25) 0%, transparent 50%),
+    linear-gradient(125deg, #2b4799 0%, #4462ea 52%, #385eaa 100%);
+}
+
+@keyframes leroc-scroll-wipe {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+.leroc-scroll-line {
+  animation: leroc-scroll-wipe 2.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 /* Custom model-viewer studio defaults */
 model-viewer {
   --poster-color: transparent;
-  --progress-bar-color: #3478F6;
+  --progress-bar-color: #385eaa;
   --progress-bar-height: 2px;
   outline: none;
 }
@@ -31,26 +127,26 @@ model-viewer::part(default-ar-button) {
 
 /* CAD-style dimension hotspot callout */
 .dim-hotspot {
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid #E5E5E2;
-  border-radius: 6px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-  color: #202124;
+  background: rgba(19, 19, 19, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  color: #FFFFFF;
   font-size: 11px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
-  padding: 3px 8px;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
   pointer-events: none;
   white-space: nowrap;
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(8px);
   transform: translate(-50%, -50%);
 }
 
 .dim-hotspot-label {
-  color: #777777;
-  font-weight: 500;
-  margin-right: 4px;
+  color: #999999;
+  font-weight: 600;
+  margin-right: 5px;
   text-transform: uppercase;
   font-size: 10px;
 }

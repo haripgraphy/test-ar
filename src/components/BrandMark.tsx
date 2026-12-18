@@ -1,28 +1,47 @@
 interface BrandMarkProps {
   compact?: boolean;
+  variant?: 'dark' | 'light';
 }
 
-export function BrandMark({ compact = false }: BrandMarkProps) {
+export function BrandMark({ compact = false, variant = 'dark' }: BrandMarkProps) {
+  const textColor = variant === 'light' ? 'text-white' : 'text-[#131313]';
+
   return (
-    <span className="inline-flex items-center gap-2.5 select-none">
-      <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#202124] text-white">
-        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none">
+    <span className="inline-flex items-center gap-3 select-none">
+      <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-[#131313] text-white ring-1 ring-black/10">
+        <svg viewBox="0 0 32 32" className="h-5 w-5" fill="none">
+          <defs>
+            <linearGradient id="leroc-swirl" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#d92d27" />
+              <stop offset="50%" stopColor="#4462ea" />
+              <stop offset="100%" stopColor="#d5960f" />
+            </linearGradient>
+          </defs>
+          <circle
+            cx="16"
+            cy="16"
+            r="12.5"
+            stroke="url(#leroc-swirl)"
+            strokeWidth="2.2"
+            strokeDasharray="58 18"
+            strokeLinecap="round"
+          />
           <path
-            d="M12 3L20 7.6V16.4L12 21L4 16.4V7.6L12 3Z"
-            stroke="currentColor"
-            strokeWidth="1.75"
+            d="M16 7.5L23.5 11.8V20.2L16 24.5L8.5 20.2V11.8L16 7.5Z"
+            stroke="#FFFFFF"
+            strokeWidth="1.5"
             strokeLinejoin="round"
           />
           <path
-            d="M12 3V12M12 12L20 7.6M12 12L4 7.6M12 12V21"
-            stroke="#3478F6"
-            strokeWidth="1.6"
+            d="M16 7.5V16M16 16L23.5 11.8M16 16L8.5 11.8M16 16V24.5"
+            stroke="#d92d27"
+            strokeWidth="1.35"
             strokeLinejoin="round"
           />
         </svg>
       </span>
       {!compact && (
-        <span className="text-sm font-semibold tracking-[0.08em] text-[#202124]">
+        <span className={`text-[15px] font-bold uppercase tracking-[0.14em] ${textColor}`}>
           PRODUCT SPACE
         </span>
       )}

@@ -104,10 +104,13 @@ export function AdminLibraryPage() {
       {/* Top Section Heading */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-[#202124]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#385eaa]">
+            Studio Catalog
+          </p>
+          <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-[#131313]">
             Product Library
           </h1>
-          <p className="mt-1 text-sm text-[#777777]">
+          <p className="mt-1 text-sm text-[#767676]">
             Manage and share your 3D product experiences.
           </p>
         </div>
@@ -115,7 +118,7 @@ export function AdminLibraryPage() {
         <div className="flex items-center gap-2.5">
           <Link
             to="/studio-admin/upload"
-            className="inline-flex items-center gap-2 rounded-md bg-[#3478F6] px-4 py-2.5 text-xs font-semibold tracking-wide text-white hover:bg-[#2567E3] transition-colors"
+            className="inline-flex items-center gap-2 rounded-full bg-[#131313] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.08em] text-white hover:bg-[#385eaa] transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Upload New Product</span>
@@ -126,28 +129,28 @@ export function AdminLibraryPage() {
       <DeployStatusBanner refreshKey={savedKey} />
 
       {busyId && (
-        <div className="mt-3 rounded-lg border border-[#E5E5E2] bg-white px-4 py-3 text-xs text-[#202124]">
+        <div className="mt-3 rounded-[14px] border border-[#DDDDDD] bg-white px-4 py-3 text-xs text-[#131313]">
           Saving changes to {busyId}…
         </div>
       )}
       {actionError && (
-        <div className="mt-3 flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
+        <div className="mt-3 flex items-center gap-2 rounded-[14px] border border-[#d92d27]/30 bg-[#d92d27]/10 px-4 py-3 text-xs text-[#d92d27]">
           <AlertCircle className="h-4 w-4 shrink-0" />
           <span>{actionError}</span>
         </div>
       )}
 
       {/* Search, Category Filter & Grid/List Toggle */}
-      <div className="mt-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <div className="mt-6 flex flex-col gap-3 rounded-[16px] border border-[#DDDDDD] bg-white p-3.5 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-1 flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative w-full sm:max-w-xs">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777777]" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#767676]" />
             <input
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search products, IDs, materials…"
-              className="w-full rounded-md border border-[#E5E5E2] bg-white py-2 pl-9 pr-3 text-sm text-[#202124] placeholder:text-[#777777] focus:border-[#3478F6] focus:outline-none"
+              className="w-full rounded-full border border-[#CCCCCC] bg-[#F5F5F5] py-2 pl-10 pr-4 text-sm text-[#131313] placeholder:text-[#999999] focus:border-[#131313] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -157,10 +160,10 @@ export function AdminLibraryPage() {
                 key={cat}
                 type="button"
                 onClick={() => setCategory(cat)}
-                className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                   category === cat
-                    ? 'bg-[#202124] text-white'
-                    : 'border border-[#E5E5E2] bg-white text-[#777777] hover:text-[#202124]'
+                    ? 'bg-[#131313] text-white'
+                    : 'border border-[#CCCCCC] bg-white text-[#767676] hover:border-[#131313] hover:text-[#131313]'
                 }`}
               >
                 {cat}
@@ -170,16 +173,16 @@ export function AdminLibraryPage() {
         </div>
 
         <div className="flex items-center justify-between sm:justify-end gap-3">
-          <span className="text-xs text-[#777777] tabular-nums">
+          <span className="text-xs font-medium text-[#767676] tabular-nums">
             {filtered.length} {filtered.length === 1 ? 'product' : 'products'}
           </span>
-          <div className="inline-flex rounded-md border border-[#E5E5E2] bg-white p-0.5">
+          <div className="inline-flex rounded-full border border-[#DDDDDD] bg-[#F5F5F5] p-0.5">
             <button
               type="button"
               onClick={() => setViewMode('grid')}
               aria-label="Grid view"
-              className={`rounded p-1.5 transition-colors cursor-pointer ${
-                viewMode === 'grid' ? 'bg-[#F6F6F3] text-[#202124]' : 'text-[#777777]'
+              className={`rounded-full p-1.5 transition-colors cursor-pointer ${
+                viewMode === 'grid' ? 'bg-[#131313] text-white' : 'text-[#767676] hover:text-[#131313]'
               }`}
             >
               <LayoutGrid className="w-4 h-4" />
@@ -188,8 +191,8 @@ export function AdminLibraryPage() {
               type="button"
               onClick={() => setViewMode('list')}
               aria-label="List view"
-              className={`rounded p-1.5 transition-colors cursor-pointer ${
-                viewMode === 'list' ? 'bg-[#F6F6F3] text-[#202124]' : 'text-[#777777]'
+              className={`rounded-full p-1.5 transition-colors cursor-pointer ${
+                viewMode === 'list' ? 'bg-[#131313] text-white' : 'text-[#767676] hover:text-[#131313]'
               }`}
             >
               <List className="w-4 h-4" />
@@ -205,19 +208,19 @@ export function AdminLibraryPage() {
             {[1, 2, 3, 4].map((n) => (
               <div
                 key={n}
-                className="h-80 animate-pulse rounded-lg border border-[#E5E5E2] bg-white"
+                className="h-80 animate-pulse rounded-[18px] border border-[#DDDDDD] bg-white"
               />
             ))}
           </div>
         ) : filtered.length === 0 ? (
-          <div className="rounded-lg border border-[#E5E5E2] bg-white px-6 py-16 text-center">
-            <p className="text-sm font-medium text-[#202124]">No products found</p>
-            <p className="mt-1 text-xs text-[#777777]">
+          <div className="rounded-[18px] border border-[#DDDDDD] bg-white px-6 py-16 text-center leroc-card">
+            <p className="text-sm font-semibold text-[#131313]">No products found</p>
+            <p className="mt-1 text-xs text-[#767676]">
               Adjust your search filter or upload a new 3D product.
             </p>
             <Link
               to="/studio-admin/upload"
-              className="mt-4 inline-flex items-center gap-1.5 rounded-md bg-[#3478F6] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2567E3]"
+              className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-[#131313] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.06em] text-white hover:bg-[#385eaa] transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Upload New Product</span>
@@ -228,11 +231,11 @@ export function AdminLibraryPage() {
             {filtered.map((product) => (
               <div
                 key={product.product_id}
-                className="flex flex-col overflow-hidden rounded-lg border border-[#E5E5E2] bg-white transition-shadow hover:shadow-sm"
+                className="flex flex-col overflow-hidden rounded-[18px] border border-[#DDDDDD] bg-white leroc-card transition-all"
               >
                 <Link
                   to={`/product/${encodeURIComponent(product.product_id)}`}
-                  className="relative aspect-[4/3] w-full overflow-hidden border-b border-[#E5E5E2] bg-[#F6F6F3]"
+                  className="relative aspect-[4/3] w-full overflow-hidden border-b border-[#DDDDDD] bg-[#F5F5F5]"
                 >
                   <AssetImage
                     src={product.thumbnail}
@@ -240,11 +243,11 @@ export function AdminLibraryPage() {
                     className="h-full w-full object-cover"
                   />
                   <div className="absolute left-3 top-3 flex items-center gap-1.5">
-                    <span className="rounded border border-[#E5E5E2] bg-white/92 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-[#202124] tabular-nums">
+                    <span className="rounded-full bg-[#131313]/90 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-white tabular-nums">
                       {product.product_id}
                     </span>
                     <span
-                      className={`rounded px-2 py-0.5 text-[10px] font-semibold ${
+                      className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${
                         product.published
                           ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                           : 'bg-amber-50 text-amber-700 border border-amber-200'
@@ -255,28 +258,30 @@ export function AdminLibraryPage() {
                   </div>
                 </Link>
 
-                <div className="flex flex-1 flex-col justify-between p-4">
+                <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
                   <div>
                     <div className="flex items-start justify-between gap-2">
-                      <h2 className="text-sm font-semibold text-[#202124]">
+                      <h2 className="text-base font-semibold tracking-tight text-[#131313]">
                         {product.product_name}
                       </h2>
                     </div>
-                    <p className="mt-0.5 text-xs text-[#777777]">{product.category}</p>
+                    <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#999999]">
+                      {product.category}
+                    </p>
 
-                    <div className="mt-3 space-y-1 text-xs text-[#777777]">
-                      <div className="flex items-center gap-1.5 text-[#202124] font-medium tabular-nums">
-                        <Ruler className="w-3.5 h-3.5 text-[#777777]" />
+                    <div className="mt-3 space-y-1 text-xs text-[#767676]">
+                      <div className="flex items-center gap-1.5 text-[#131313] font-semibold tabular-nums">
+                        <Ruler className="w-3.5 h-3.5 text-[#385eaa]" />
                         <span>{formatDimensionsSummary(product.dimensions, product.display_unit)}</span>
                       </div>
                       <p className="text-[11px]">Updated {formatDateShort(product.updated_at)}</p>
                     </div>
                   </div>
 
-                  <div className="mt-4 flex items-center gap-1.5 border-t border-[#E5E5E2] pt-3">
+                  <div className="mt-4 flex items-center gap-1.5 border-t border-[#DDDDDD] pt-3.5">
                     <Link
                       to={`/product/${encodeURIComponent(product.product_id)}`}
-                      className="inline-flex flex-1 items-center justify-center gap-1 rounded border border-[#E5E5E2] bg-[#F6F6F3] px-2.5 py-1.5 text-[11px] font-semibold text-[#202124] hover:bg-[#ECECE7] transition-colors"
+                      className="inline-flex flex-1 items-center justify-center gap-1 rounded-full border border-[#DDDDDD] bg-[#F5F5F5] px-2.5 py-1.5 text-[11px] font-semibold text-[#131313] hover:bg-[#131313] hover:text-white transition-colors"
                     >
                       <Eye className="w-3.5 h-3.5" />
                       <span>Preview</span>
@@ -284,7 +289,7 @@ export function AdminLibraryPage() {
                     <button
                       type="button"
                       onClick={() => setShareProduct(product)}
-                      className="inline-flex items-center justify-center gap-1 rounded border border-[#E5E5E2] bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#202124] hover:bg-[#F6F6F3] transition-colors cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1 rounded-full border border-[#CCCCCC] bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#131313] hover:border-[#131313] transition-colors cursor-pointer"
                       title="Share product"
                     >
                       <Share2 className="w-3.5 h-3.5" />
@@ -292,7 +297,7 @@ export function AdminLibraryPage() {
                     </button>
                     <Link
                       to={`/studio-admin/edit/${encodeURIComponent(product.product_id)}`}
-                      className="inline-flex items-center justify-center rounded border border-[#E5E5E2] bg-white p-1.5 text-[#202124] hover:bg-[#F6F6F3] transition-colors"
+                      className="inline-flex items-center justify-center rounded-full border border-[#CCCCCC] bg-white p-1.5 text-[#131313] hover:border-[#131313] transition-colors"
                       title="Edit product"
                       aria-label={`Edit ${product.product_name}`}
                     >
@@ -301,7 +306,7 @@ export function AdminLibraryPage() {
                     <button
                       type="button"
                       onClick={() => setDeleteTarget(product)}
-                      className="inline-flex items-center justify-center rounded border border-[#E5E5E2] bg-white p-1.5 text-[#777777] hover:border-red-200 hover:bg-red-50 hover:text-red-600 transition-colors cursor-pointer"
+                      className="inline-flex items-center justify-center rounded-full border border-[#CCCCCC] bg-white p-1.5 text-[#767676] hover:border-[#d92d27]/40 hover:bg-[#d92d27]/10 hover:text-[#d92d27] transition-colors cursor-pointer"
                       title="Delete product"
                       aria-label={`Delete ${product.product_name}`}
                     >
@@ -313,48 +318,48 @@ export function AdminLibraryPage() {
             ))}
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-lg border border-[#E5E5E2] bg-white">
+          <div className="overflow-x-auto rounded-[18px] border border-[#DDDDDD] bg-white leroc-card">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#E5E5E2] bg-[#F6F6F3] text-[11px] font-semibold uppercase tracking-wider text-[#777777]">
+              <thead className="border-b border-[#DDDDDD] bg-[#131313] text-[11px] font-semibold uppercase tracking-[0.1em] text-white">
                 <tr>
-                  <th className="px-4 py-3">Product</th>
-                  <th className="px-4 py-3">Reference ID</th>
-                  <th className="px-4 py-3">Category</th>
-                  <th className="px-4 py-3">Dimensions</th>
-                  <th className="px-4 py-3">Status</th>
-                  <th className="px-4 py-3">Updated</th>
-                  <th className="px-4 py-3 text-right">Actions</th>
+                  <th className="px-4 py-3.5">Product</th>
+                  <th className="px-4 py-3.5">Reference ID</th>
+                  <th className="px-4 py-3.5">Category</th>
+                  <th className="px-4 py-3.5">Dimensions</th>
+                  <th className="px-4 py-3.5">Status</th>
+                  <th className="px-4 py-3.5">Updated</th>
+                  <th className="px-4 py-3.5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E5E5E2]">
+              <tbody className="divide-y divide-[#DDDDDD]">
                 {filtered.map((product) => (
-                  <tr key={product.product_id} className="hover:bg-[#F6F6F3]/60">
-                    <td className="px-4 py-3">
+                  <tr key={product.product_id} className="hover:bg-[#F5F5F5]/70 transition-colors">
+                    <td className="px-4 py-3.5">
                       <div className="flex items-center gap-3">
-                        <div className="h-10 w-14 shrink-0 overflow-hidden rounded border border-[#E5E5E2] bg-[#F6F6F3]">
+                        <div className="h-10 w-14 shrink-0 overflow-hidden rounded-[8px] border border-[#DDDDDD] bg-[#F5F5F5]">
                           <AssetImage
                             src={product.thumbnail}
                             alt={product.product_name}
                             className="h-full w-full object-cover"
                           />
                         </div>
-                        <span className="font-semibold text-[#202124]">
+                        <span className="font-semibold text-[#131313]">
                           {product.product_name}
                         </span>
                       </div>
                     </td>
-                    <td className="px-4 py-3 font-medium tabular-nums text-[#202124]">
+                    <td className="px-4 py-3.5 font-semibold tabular-nums text-[#131313]">
                       {product.product_id}
                     </td>
-                    <td className="px-4 py-3 text-[#777777]">{product.category}</td>
-                    <td className="px-4 py-3 tabular-nums text-[#202124]">
+                    <td className="px-4 py-3.5 text-[#767676]">{product.category}</td>
+                    <td className="px-4 py-3.5 tabular-nums text-[#131313]">
                       {formatDimensionsSummary(product.dimensions, product.display_unit)}
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3.5">
                       <button
                         type="button"
                         onClick={() => handleTogglePublish(product)}
-                        className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11px] font-medium cursor-pointer ${
+                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold cursor-pointer ${
                           product.published
                             ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                             : 'bg-amber-50 text-amber-700 border border-amber-200'
@@ -364,34 +369,34 @@ export function AdminLibraryPage() {
                         <span>{product.published ? 'Published' : 'Draft'}</span>
                       </button>
                     </td>
-                    <td className="px-4 py-3 text-[#777777]">
+                    <td className="px-4 py-3.5 text-[#767676]">
                       {formatDateShort(product.updated_at)}
                     </td>
-                    <td className="px-4 py-3 text-right">
+                    <td className="px-4 py-3.5 text-right">
                       <div className="inline-flex items-center gap-1.5">
                         <Link
                           to={`/product/${encodeURIComponent(product.product_id)}`}
-                          className="rounded border border-[#E5E5E2] px-2.5 py-1 text-[11px] font-medium text-[#202124] hover:bg-[#F6F6F3]"
+                          className="rounded-full border border-[#CCCCCC] px-3 py-1 text-[11px] font-semibold text-[#131313] hover:border-[#131313] hover:bg-[#F5F5F5]"
                         >
                           Open
                         </Link>
                         <button
                           type="button"
                           onClick={() => setShareProduct(product)}
-                          className="rounded border border-[#E5E5E2] px-2.5 py-1 text-[11px] font-medium text-[#202124] hover:bg-[#F6F6F3] cursor-pointer"
+                          className="rounded-full border border-[#CCCCCC] px-3 py-1 text-[11px] font-semibold text-[#131313] hover:border-[#131313] hover:bg-[#F5F5F5] cursor-pointer"
                         >
                           Share
                         </button>
                         <Link
                           to={`/studio-admin/edit/${encodeURIComponent(product.product_id)}`}
-                          className="rounded border border-[#E5E5E2] px-2.5 py-1 text-[11px] font-medium text-[#202124] hover:bg-[#F6F6F3]"
+                          className="rounded-full border border-[#CCCCCC] px-3 py-1 text-[11px] font-semibold text-[#131313] hover:border-[#131313] hover:bg-[#F5F5F5]"
                         >
                           Edit
                         </Link>
                         <button
                           type="button"
                           onClick={() => setDeleteTarget(product)}
-                          className="rounded border border-[#E5E5E2] p-1 text-[#777777] hover:border-red-200 hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                          className="rounded-full border border-[#CCCCCC] p-1.5 text-[#767676] hover:border-[#d92d27]/40 hover:bg-[#d92d27]/10 hover:text-[#d92d27] cursor-pointer"
                           aria-label={`Delete ${product.product_name}`}
                         >
                           <Trash2 className="w-3.5 h-3.5" />

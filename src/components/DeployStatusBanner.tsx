@@ -42,15 +42,15 @@ export function DeployStatusBanner({ refreshKey = 0 }: DeployStatusBannerProps) 
   if (!status) return null;
 
   const styles = {
-    deploying: 'border-[#3478F6]/30 bg-[#3478F6]/5 text-[#202124]',
+    deploying: 'border-[#385eaa]/30 bg-[#385eaa]/5 text-[#131313]',
     live: 'border-emerald-200 bg-emerald-50 text-emerald-800',
-    failed: 'border-red-200 bg-red-50 text-red-700',
+    failed: 'border-[#d92d27]/30 bg-[#d92d27]/10 text-[#d92d27]',
   }[status.state];
 
   return (
-    <div className={`mt-5 flex items-center justify-between gap-3 rounded-lg border px-4 py-3 text-xs ${styles}`}>
+    <div className={`mt-5 flex items-center justify-between gap-3 rounded-[14px] border px-4 py-3 text-xs ${styles}`}>
       <span className="inline-flex items-center gap-2">
-        {status.state === 'deploying' && <Loader2 className="h-4 w-4 animate-spin text-[#3478F6]" />}
+        {status.state === 'deploying' && <Loader2 className="h-4 w-4 animate-spin text-[#385eaa]" />}
         {status.state === 'live' && <CheckCircle2 className="h-4 w-4" />}
         {status.state === 'failed' && <AlertCircle className="h-4 w-4" />}
         {status.state === 'deploying' &&
@@ -64,7 +64,7 @@ export function DeployStatusBanner({ refreshKey = 0 }: DeployStatusBannerProps) 
           href={status.url}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex shrink-0 items-center gap-1 font-medium hover:underline"
+          className="inline-flex shrink-0 items-center gap-1 font-semibold hover:underline"
         >
           Deploy log
           <ExternalLink className="h-3 w-3" />

@@ -13,7 +13,7 @@ import { AdminLayout } from '../components/AdminLayout';
 import { DeployStatusBanner } from '../components/DeployStatusBanner';
 
 const fieldClass =
-  'mt-1 w-full rounded-md border border-[#E5E5E2] bg-[#F6F6F3] px-3 py-2 text-xs text-[#202124] focus:border-[#3478F6] focus:bg-white focus:outline-none';
+  'mt-1.5 w-full rounded-[8px] border border-[#CCCCCC] bg-[#F5F5F5] px-3.5 py-2 text-xs text-[#131313] focus:border-[#131313] focus:bg-white focus:outline-none';
 
 export function AdminSettingsPage() {
   const [settings, setSettings] = useState<AppSettings>(() => getAppSettings());
@@ -79,25 +79,32 @@ export function AdminSettingsPage() {
     <AdminLayout>
       <div className="max-w-3xl space-y-6">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-[#202124]">Studio Settings</h1>
-          <p className="mt-1 text-sm text-[#777777]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#385eaa]">
+            Configuration
+          </p>
+          <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-[#131313]">
+            Studio Settings
+          </h1>
+          <p className="mt-1 text-sm text-[#767676]">
             Where products are stored, the shared admin passkey, and this device.
           </p>
         </div>
 
         {/* Storage */}
-        <section className="rounded-lg border border-[#E5E5E2] bg-white p-5 sm:p-6">
+        <section className="rounded-[18px] border border-[#DDDDDD] bg-white p-6 sm:p-7 leroc-card">
           <div className="flex items-center gap-2">
-            <Database className="w-4 h-4 text-[#3478F6]" />
-            <h2 className="text-sm font-semibold text-[#202124]">Permanent Storage</h2>
+            <Database className="w-4 h-4 text-[#385eaa]" />
+            <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-[#131313]">
+              Permanent Storage
+            </h2>
           </div>
-          <p className="mt-2 text-xs leading-relaxed text-[#777777]">
+          <p className="mt-2.5 text-xs leading-relaxed text-[#767676]">
             Every upload, edit and delete is saved straight away as a commit to{' '}
             <a
               href={`https://github.com/${REPO_LABEL}/tree/${REPO.branch}/public`}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-0.5 font-semibold text-[#3478F6] hover:underline"
+              className="inline-flex items-center gap-0.5 font-semibold text-[#385eaa] hover:underline"
             >
               {REPO_LABEL} ({REPO.branch})
               <ExternalLink className="w-3 h-3" />
@@ -111,17 +118,19 @@ export function AdminSettingsPage() {
         {/* Passkey */}
         <form
           onSubmit={handlePasscodeChange}
-          className="rounded-lg border border-[#E5E5E2] bg-white p-5 sm:p-6 space-y-4"
+          className="rounded-[18px] border border-[#DDDDDD] bg-white p-6 sm:p-7 space-y-4 leroc-card"
         >
           <div className="flex items-center gap-2">
-            <KeyRound className="w-4 h-4 text-[#3478F6]" />
-            <h2 className="text-sm font-semibold text-[#202124]">Change Admin Passkey</h2>
+            <KeyRound className="w-4 h-4 text-[#385eaa]" />
+            <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-[#131313]">
+              Change Admin Passkey
+            </h2>
           </div>
-          <p className="text-xs text-[#777777]">This changes the passkey for every admin.</p>
+          <p className="text-xs text-[#767676]">This changes the passkey for every admin.</p>
 
           <div className="grid gap-3 sm:grid-cols-3">
             <div>
-              <label htmlFor="curr-pass" className="block text-xs font-medium text-[#202124]">
+              <label htmlFor="curr-pass" className="block text-xs font-semibold text-[#131313]">
                 Current Passkey
               </label>
               <input
@@ -135,7 +144,7 @@ export function AdminSettingsPage() {
               />
             </div>
             <div>
-              <label htmlFor="new-pass" className="block text-xs font-medium text-[#202124]">
+              <label htmlFor="new-pass" className="block text-xs font-semibold text-[#131313]">
                 New Passkey (min {MIN_PASSKEY_LENGTH})
               </label>
               <input
@@ -150,7 +159,7 @@ export function AdminSettingsPage() {
               />
             </div>
             <div>
-              <label htmlFor="confirm-pass" className="block text-xs font-medium text-[#202124]">
+              <label htmlFor="confirm-pass" className="block text-xs font-semibold text-[#131313]">
                 Confirm New Passkey
               </label>
               <input
@@ -166,26 +175,30 @@ export function AdminSettingsPage() {
           </div>
 
           {passMessage && (
-            <p className={`text-xs ${passMessage.ok ? 'text-emerald-700' : 'text-red-600'}`}>{passMessage.text}</p>
+            <p className={`text-xs font-medium ${passMessage.ok ? 'text-emerald-700' : 'text-[#d92d27]'}`}>
+              {passMessage.text}
+            </p>
           )}
 
           <button
             type="submit"
             disabled={passBusy}
-            className="rounded-md border border-[#E5E5E2] bg-white px-4 py-2 text-xs font-semibold text-[#202124] hover:bg-[#F6F6F3] disabled:opacity-50 cursor-pointer"
+            className="rounded-full border border-[#CCCCCC] bg-white px-5 py-2 text-xs font-semibold uppercase tracking-[0.06em] text-[#131313] hover:border-[#131313] hover:bg-[#F5F5F5] disabled:opacity-50 transition-colors cursor-pointer"
           >
             {passBusy ? 'Saving…' : 'Change Passkey'}
           </button>
         </form>
 
         {/* This device */}
-        <section className="rounded-lg border border-[#E5E5E2] bg-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <section className="rounded-[18px] border border-[#DDDDDD] bg-white p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 leroc-card">
           <div>
             <div className="flex items-center gap-2">
-              <MonitorX className="w-4 h-4 text-[#3478F6]" />
-              <h2 className="text-sm font-semibold text-[#202124]">This Device</h2>
+              <MonitorX className="w-4 h-4 text-[#385eaa]" />
+              <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-[#131313]">
+                This Device
+              </h2>
             </div>
-            <p className="mt-1 text-xs text-[#777777]">
+            <p className="mt-1.5 text-xs text-[#767676]">
               {remembered
                 ? 'This device remembers your GitHub token (encrypted with the passkey).'
                 : 'This device does not store your GitHub token. You will need it next time you sign in.'}
@@ -195,7 +208,7 @@ export function AdminSettingsPage() {
             <button
               type="button"
               onClick={handleForgetDevice}
-              className="shrink-0 rounded-md border border-red-200 bg-white px-3 py-2 text-xs font-medium text-red-600 hover:bg-red-50 cursor-pointer"
+              className="shrink-0 rounded-full border border-[#d92d27]/30 bg-white px-4 py-2 text-xs font-semibold text-[#d92d27] hover:bg-[#d92d27]/10 transition-colors cursor-pointer"
             >
               Forget This Device
             </button>
@@ -205,15 +218,17 @@ export function AdminSettingsPage() {
         {/* Local preferences */}
         <form
           onSubmit={handleSaveSettings}
-          className="rounded-lg border border-[#E5E5E2] bg-white p-5 sm:p-6 space-y-4"
+          className="rounded-[18px] border border-[#DDDDDD] bg-white p-6 sm:p-7 space-y-4 leroc-card"
         >
           <div>
-            <h2 className="text-sm font-semibold text-[#202124]">Upload Preferences</h2>
-            <p className="mt-1 text-xs text-[#777777]">Saved in this browser only.</p>
+            <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-[#131313]">
+              Upload Preferences
+            </h2>
+            <p className="mt-1 text-xs text-[#767676]">Saved in this browser only.</p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="company-name" className="block text-xs font-medium text-[#202124]">
+              <label htmlFor="company-name" className="block text-xs font-semibold text-[#131313]">
                 Studio / Brand Name
               </label>
               <input
@@ -225,7 +240,7 @@ export function AdminSettingsPage() {
               />
             </div>
             <div>
-              <label htmlFor="default-unit" className="block text-xs font-medium text-[#202124]">
+              <label htmlFor="default-unit" className="block text-xs font-semibold text-[#131313]">
                 Default Dimension Unit
               </label>
               <select
@@ -243,13 +258,13 @@ export function AdminSettingsPage() {
           <div className="flex items-center gap-2.5">
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#202124] px-4 py-2 text-xs font-semibold text-white hover:bg-[#333539] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#131313] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.06em] text-white hover:bg-[#385eaa] transition-colors cursor-pointer"
             >
               <Save className="w-3.5 h-3.5" />
               <span>Save Preferences</span>
             </button>
             {settingsSaved && (
-              <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700">
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 Saved
               </span>
@@ -258,17 +273,19 @@ export function AdminSettingsPage() {
         </form>
 
         {/* Backup */}
-        <section className="rounded-lg border border-[#E5E5E2] bg-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <section className="rounded-[18px] border border-[#DDDDDD] bg-white p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 leroc-card">
           <div>
-            <h2 className="text-sm font-semibold text-[#202124]">Catalog Backup</h2>
-            <p className="mt-1 text-xs text-[#777777]">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-[#131313]">
+              Catalog Backup
+            </h2>
+            <p className="mt-1 text-xs text-[#767676]">
               Download the catalog as JSON. The full history of every change is also kept in GitHub.
             </p>
           </div>
           <button
             type="button"
             onClick={handleExportCatalog}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[#E5E5E2] bg-white px-3 py-2 text-xs font-medium text-[#202124] hover:bg-[#F6F6F3] cursor-pointer"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#CCCCCC] bg-white px-4 py-2 text-xs font-semibold text-[#131313] hover:border-[#131313] hover:bg-[#F5F5F5] transition-colors cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export JSON</span>
