@@ -51,7 +51,7 @@
   },
   {
     "product_id": "BIKE",
-    "product_name": "RE_ Bike",
+    "product_name": "royal Enfield Standard 350",
     "description": "Custom manufactured 3D product.",
     "model_glb": "./models/bike-mxrbzno9.glb",
     "model_usdz": "",
@@ -72,7 +72,7 @@
     "model_file_name": "RE Bike.glb",
     "model_file_size": 5136680,
     "usdz_file_name": "",
-    "updated_at": "2026-12-17T09:18:34.214Z"
+    "updated_at": "2026-12-29T11:26:53.286Z"
   },
   {
     "product_id": "RE_NH_44",
