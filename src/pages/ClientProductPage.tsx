@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Box, Layers, Ruler, Scan, Share2, Sparkles } from 'lucide-react';
+import { ArrowLeft, Box, Scan, Share2 } from 'lucide-react';
 import type { DimensionUnit, Product } from '../types/product';
 import type { ModelViewerElement } from '../types/model-viewer';
 import { fetchProductById } from '../services/productApi';
-import { formatDimensionsSummary, formatDimensionValue } from '../utils/units';
-import { BrandMark } from '../components/BrandMark';
+import { formatDimensionValue } from '../utils/units';
+import { ClientShell } from '../components/ClientShell';
 import { ProductViewer3D } from '../components/ProductViewer3D';
 import { ShareModal } from '../components/ShareModal';
 
@@ -63,109 +63,87 @@ export function ClientProductPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#FFFFFF] flex items-center justify-center">
-        <div className="flex flex-col items-center">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#DDDDDD] border-t-[#131313]" />
-          <p className="mt-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#767676]">
-            Loading product experience…
-          </p>
-        </div>
-      </div>
+      <ClientShell>
+        <main className="flex min-h-[70vh] flex-1 flex-col items-center justify-center">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-(--line) border-t-(--ink)" />
+          <p className="mt-3 text-[13px] text-(--ink-2)">Loading product experience…</p>
+        </main>
+      </ClientShell>
     );
   }
 
   if (!product || !product.published) {
     return (
-      <div className="min-h-screen bg-[#FFFFFF] flex flex-col">
-        <header className="border-b border-[#DDDDDD] bg-white">
-          <div className="mx-auto flex h-[76px] max-w-6xl items-center justify-between px-4 sm:px-6">
-            <Link to="/">
-              <BrandMark />
-            </Link>
-          </div>
-        </header>
-        <main className="flex flex-1 flex-col items-center justify-center px-4 text-center">
-          <Box className="h-10 w-10 text-[#767676] stroke-[1.5]" />
-          <h1 className="mt-4 text-2xl font-semibold uppercase tracking-tight text-[#131313]">
+      <ClientShell>
+        <main className="client-gutter flex min-h-[70vh] flex-1 flex-col items-center justify-center py-16 text-center">
+          <Box className="h-10 w-10 stroke-[1.5] text-(--ink-2)" />
+          <h1 className="client-heading mt-4">
             {product && !product.published ? 'Product is currently unpublished' : 'Product not found'}
           </h1>
-          <p className="mt-2 max-w-md text-sm text-[#767676]">
+          <p className="mt-3 max-w-md text-sm text-(--ink-2)">
             The product link you opened may have been removed or is not yet published for client viewing.
           </p>
-          <Link
-            to="/"
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#131313] px-6 py-3 text-xs font-semibold uppercase tracking-[0.08em] text-white hover:bg-[#385eaa] transition-colors"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Product Showcase</span>
+          <Link to="/" className="client-btn mt-7">
+            <ArrowLeft className="h-4 w-4" />
+            <span>Back to all products</span>
           </Link>
         </main>
-      </div>
+      </ClientShell>
     );
   }
 
+  const measurements = [
+    { label: 'Height', value: product.dimensions.height },
+    { label: 'Width', value: product.dimensions.width },
+    { label: 'Depth', value: product.dimensions.depth },
+  ];
+
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#131313] flex flex-col">
-      {/* Screen 05 Clean Client Top Header — No Admin Dashboard */}
-      <header className="sticky top-0 z-30 border-b border-[#DDDDDD] bg-white/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-[76px] max-w-6xl items-center justify-between px-4 sm:px-6">
-          <div className="flex items-center gap-4">
-            <Link to="/" className="hover:opacity-90 transition-opacity">
-              <BrandMark />
-            </Link>
-            <span className="hidden sm:inline-block h-4 w-px bg-[#DDDDDD]" />
-            <span className="hidden sm:inline-block rounded-full bg-[#131313] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-white tabular-nums">
-              {product.product_id}
-            </span>
-          </div>
+    <ClientShell
+      headerLeft={
+        <span className="hidden border-l border-(--line-2) pl-4 text-xs font-medium tracking-[0.02em] text-(--ink-2) sm:inline">
+          {product.product_id}
+        </span>
+      }
+      headerRight={
+        <button
+          type="button"
+          onClick={() => setShareOpen(true)}
+          className="client-btn client-btn-quiet !h-9 !px-4 !py-0 !text-xs"
+        >
+          <Share2 className="h-3.5 w-3.5" />
+          <span>Share</span>
+        </button>
+      }
+    >
+      <main className="client-gutter w-full flex-1 pb-20 pt-8 sm:pt-12">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-(--ink-2) transition-colors hover:text-(--ink)"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          <span>All products</span>
+        </Link>
 
-          <button
-            type="button"
-            onClick={() => setShareOpen(true)}
-            className="inline-flex items-center gap-2 rounded-full border border-[#CCCCCC] bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.06em] text-[#131313] hover:border-[#131313] hover:bg-[#F5F5F5] transition-colors cursor-pointer"
-          >
-            <Share2 className="w-3.5 h-3.5" />
-            <span>Share</span>
-          </button>
-        </div>
-      </header>
-
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
-        {/* Mobile-first breadcrumb & product identity */}
-        <div className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mb-8 mt-5 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-[#767676]">
-              <Link to="/" className="inline-flex items-center gap-1.5 hover:text-[#131313] transition-colors">
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Showcase</span>
-              </Link>
-              <span className="text-[#CCCCCC]">/</span>
-              <span className="text-[#385eaa]">{product.category}</span>
-              <span className="sm:hidden">· {product.product_id}</span>
-            </div>
-            <h1 className="mt-2.5 text-3xl font-semibold tracking-[-0.02em] leading-[1.1] text-[#131313] sm:text-[42px]">
+            <h1 className="text-[clamp(2.1rem,4vw,3.4rem)] font-extrabold leading-[1.05] tracking-[-0.04em] text-(--brand)">
               {product.product_name}
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-[#767676] sm:text-[15px]">{product.description}</p>
+            <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.05em] text-(--ink-2)">
+              {product.category}
+            </p>
+            <p className="mt-3 text-[15px] leading-relaxed">{product.description}</p>
           </div>
 
-          {/* Primary & Secondary Client Actions */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={handlePrimaryArClick}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#131313] px-6 py-3 text-xs font-semibold uppercase tracking-[0.08em] text-white hover:bg-[#385eaa] transition-colors cursor-pointer"
-            >
-              <Scan className="w-4 h-4" />
-              <span>VIEW IN YOUR SPACE</span>
+          <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+            <button type="button" onClick={handlePrimaryArClick} className="client-btn">
+              <Scan className="h-4 w-4" />
+              <span>View in your space</span>
             </button>
-            <button
-              type="button"
-              onClick={handleExplore3D}
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-[#CCCCCC] bg-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.08em] text-[#131313] hover:border-[#131313] hover:bg-[#F5F5F5] transition-colors cursor-pointer"
-            >
-              <Box className="w-4 h-4" />
-              <span>EXPLORE IN 3D</span>
+            <button type="button" onClick={handleExplore3D} className="client-btn client-btn-quiet">
+              <Box className="h-4 w-4" />
+              <span>Explore in 3D</span>
             </button>
           </div>
         </div>
@@ -184,133 +162,44 @@ export function ClientProductPage() {
           />
         </section>
 
-        {/* Product Specifications & Physical Dimensions */}
-        <section className="mt-10 grid gap-6 lg:grid-cols-3">
-          {/* Dimensions Card */}
-          <div className="rounded-[18px] border border-[#DDDDDD] bg-white p-6 leroc-card">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <Ruler className="w-4 h-4 text-[#385eaa]" />
-                <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-[#131313]">
-                  Physical Dimensions
-                </h2>
-              </div>
-              <div className="inline-flex rounded-full border border-[#DDDDDD] bg-[#F5F5F5] p-0.5">
-                {(['mm', 'cm', 'm'] as DimensionUnit[]).map((u) => (
-                  <button
-                    key={u}
-                    type="button"
-                    onClick={() => setUnit(u)}
-                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition-colors cursor-pointer ${
-                      unit === u ? 'bg-[#131313] text-white' : 'text-[#767676] hover:text-[#131313]'
-                    }`}
-                  >
-                    {u}
-                  </button>
-                ))}
-              </div>
+        <section className="mt-14 sm:mt-20">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <h2 className="client-heading">Dimensions</h2>
+            <div className="inline-flex rounded-full border border-(--line-2) p-1">
+              {(['mm', 'cm', 'm'] as DimensionUnit[]).map((u) => (
+                <button
+                  key={u}
+                  type="button"
+                  onClick={() => setUnit(u)}
+                  aria-pressed={unit === u}
+                  className={`cursor-pointer rounded-full px-3.5 py-1 text-xs font-medium transition-colors ${
+                    unit === u ? 'bg-(--ink) text-(--on-ink)' : 'text-(--ink-2) hover:text-(--ink)'
+                  }`}
+                >
+                  {u}
+                </button>
+              ))}
             </div>
-
-            <div className="mt-5 grid grid-cols-3 gap-3">
-              <div className="rounded-[12px] border border-[#DDDDDD] bg-[#F5F5F5] p-3">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#767676]">
-                  Height
-                </span>
-                <p className="mt-1 text-base font-semibold text-[#131313] tabular-nums">
-                  {formatDimensionValue(product.dimensions.height, unit)}
-                </p>
-              </div>
-              <div className="rounded-[12px] border border-[#DDDDDD] bg-[#F5F5F5] p-3">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#767676]">
-                  Width
-                </span>
-                <p className="mt-1 text-base font-semibold text-[#131313] tabular-nums">
-                  {formatDimensionValue(product.dimensions.width, unit)}
-                </p>
-              </div>
-              <div className="rounded-[12px] border border-[#DDDDDD] bg-[#F5F5F5] p-3">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#767676]">
-                  Depth
-                </span>
-                <p className="mt-1 text-base font-semibold text-[#131313] tabular-nums">
-                  {formatDimensionValue(product.dimensions.depth, unit)}
-                </p>
-              </div>
-            </div>
-
-            <p className="mt-4 text-xs leading-relaxed text-[#767676] tabular-nums">
-              Overall footprint: <span className="font-semibold text-[#131313]">{formatDimensionsSummary(product.dimensions, unit)}</span>. In AR mode, the model renders at locked 1:1 physical scale.
-            </p>
           </div>
 
-          {/* Material & Finish Card */}
-          <div className="rounded-[18px] border border-[#DDDDDD] bg-white p-6 leroc-card">
-            <div className="flex items-center gap-2">
-              <Layers className="w-4 h-4 text-[#385eaa]" />
-              <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-[#131313]">
-                Material &amp; Finish
-              </h2>
-            </div>
-
-            <dl className="mt-5 space-y-4">
-              <div>
-                <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#767676]">
-                  Primary Material
-                </dt>
-                <dd className="mt-1.5 text-sm font-semibold text-[#131313]">{product.material}</dd>
-              </div>
-              <div className="border-t border-[#DDDDDD] pt-4">
-                <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#767676]">
-                  Surface Finish
-                </dt>
-                <dd className="mt-1.5 text-sm font-semibold text-[#131313]">{product.finish}</dd>
-              </div>
-            </dl>
-          </div>
-
-          {/* Technical Reference Card (Leroc Dark Accent Surface) */}
-          <div className="rounded-[18px] bg-[#131313] p-6 text-white leroc-card">
-            <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#d92d27]" />
-              <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-white">
-                Product Specifications
-              </h2>
-            </div>
-
-            <dl className="mt-5 space-y-3 text-xs">
-              <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                <dt className="text-[#999999]">Reference ID</dt>
-                <dd className="font-semibold text-white tabular-nums">{product.product_id}</dd>
-              </div>
-              <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                <dt className="text-[#999999]">Category</dt>
-                <dd className="font-medium text-white">{product.category}</dd>
-              </div>
-              <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                <dt className="text-[#999999]">AR Scale Calibration</dt>
-                <dd className="font-medium text-white">
-                  {product.dimensions_confirmed ? 'Verified 1:1 Physical Size' : 'Custom Scale'}
+          <dl className="mt-6 grid grid-cols-3 border-y border-(--line)">
+            {measurements.map(({ label, value }) => (
+              <div
+                key={label}
+                className="border-l border-(--line) py-5 pl-3 first:border-l-0 first:pl-0 sm:py-7 sm:pl-8"
+              >
+                <dt className="text-xs text-(--ink-2)">{label}</dt>
+                <dd className="mt-1.5 text-[clamp(1.05rem,2.6vw,2rem)] font-semibold tracking-[-0.03em] tabular-nums">
+                  {formatDimensionValue(value, unit)}
                 </dd>
               </div>
-              <div className="flex items-center justify-between gap-4">
-                <dt className="text-[#999999] shrink-0">AR Compatibility</dt>
-                <dd className="font-medium text-white text-right">iOS Quick Look · Android Scene Viewer · WebXR</dd>
-              </div>
-            </dl>
-          </div>
+            ))}
+          </dl>
+          <p className="mt-4 text-[13px] text-(--ink-2)">In AR, the model appears at this exact size.</p>
         </section>
       </main>
 
-      <footer className="mt-10 bg-[#131313] text-white">
-        <div className="mx-auto flex max-w-6xl flex-col sm:flex-row items-center justify-between gap-3 px-4 py-6 sm:px-6">
-          <BrandMark variant="light" />
-          <span className="text-[11px] font-semibold uppercase tracking-[2px] text-[#999999]">
-            1:1 Physical Scale AR Presentation
-          </span>
-        </div>
-      </footer>
-
       {shareOpen && <ShareModal product={product} onClose={() => setShareOpen(false)} />}
-    </div>
+    </ClientShell>
   );
 }

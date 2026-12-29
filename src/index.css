@@ -15,6 +15,18 @@
     --accent-amber: #d5960f;
     --border-subtle: #DDDDDD;
     --border-dark: rgba(255, 255, 255, 0.1);
+
+    /* Tokens for components shared by admin and client pages (admin values) */
+    --ink: #131313;
+    --ink-2: #767676;
+    --on-ink: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f5f5f5;
+    --line: #dddddd;
+    --line-2: #cccccc;
+    --brand: #385eaa;
+    --dot: #d92d27;
+    --r-card: 18px;
   }
 
   html {
@@ -153,4 +165,168 @@ model-viewer::part(default-ar-button) {
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   Client pages: same look as the portfolio (haripgraphy.github.io/Hariprakash)
+   -------------------------------------------------------------------------- */
+.client-shell {
+  --page: #ffffff;
+  --ink: #0c0c0c;
+  --ink-2: #666666;
+  --on-ink: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f8f8f8;
+  --line: #e5e5e5;
+  --line-2: rgba(0, 0, 0, 0.14);
+  --brand: #7a0004;
+  --brand-glow: rgba(122, 0, 4, 0.35);
+  --dot: #e23e1d;
+  --glass: rgba(255, 255, 255, 0.85);
+  --hero-blue: #385eaa;
+  --grain: 0.025;
+  --r-card: 8px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--page);
+  color: var(--ink);
+  color-scheme: light;
+}
+
+.client-shell[data-theme='dark'] {
+  --page: #0a0a0a;
+  --ink: #f5f5f5;
+  --ink-2: #a3a3a3;
+  --on-ink: #0a0a0a;
+  --surface: #141414;
+  --surface-2: #1e1e1e;
+  --line: rgba(255, 255, 255, 0.12);
+  --line-2: rgba(255, 255, 255, 0.2);
+  /* Lighter than the portfolio's #c41e26 so small text stays readable on black */
+  --brand: #e0323a;
+  --brand-glow: rgba(196, 30, 38, 0.5);
+  --dot: #ff4726;
+  --glass: rgba(10, 10, 10, 0.88);
+  --hero-blue: #7f9fe6;
+  --grain: 0.04;
+  color-scheme: dark;
+}
+
+.client-gutter {
+  padding-inline: clamp(16px, 4.5vw, 64px);
+}
+
+.client-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: var(--grain);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.client-header {
+  background: var(--glass);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* The headline block keeps its own typeface and blue gradient */
+.client-hero {
+  font-family: 'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.client-shell[data-theme='dark'] .leroc-gradient-text {
+  background-image: linear-gradient(119deg, #7f9fe6 22%, #6f88ff 46%, #f5f5f5 78%);
+}
+
+.client-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  gap: clamp(28px, 2.5vw, 44px) clamp(24px, 2.5vw, 44px);
+}
+
+.client-heading {
+  font-size: clamp(1.8rem, 2.8vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  color: var(--brand);
+}
+
+.client-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.25s var(--ease);
+}
+
+.client-theme-btn:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-ink);
+  transform: rotate(15deg) scale(1.05);
+}
+
+.client-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: all 0.25s var(--ease);
+}
+
+.client-btn:hover {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px var(--brand-glow);
+}
+
+.client-btn-quiet {
+  background: transparent;
+  border-color: var(--line-2);
+  color: var(--ink);
+}
+
+.client-btn-quiet:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-ink);
+  box-shadow: none;
+}
+
+.client-shell .leroc-card,
+.client-shell .leroc-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.client-shell :focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-shell *,
+  .leroc-scroll-line {
+    animation: none !important;
+    transition: none !important;
+  }
 }

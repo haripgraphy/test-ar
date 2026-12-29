@@ -110,16 +110,16 @@ export function ShareModal({ product, onClose }: ShareModalProps) {
       aria-modal="true"
       aria-labelledby="share-modal-title"
     >
-      <div className="w-full max-w-lg rounded-[18px] border border-[#DDDDDD] bg-white p-6 sm:p-7 shadow-[0_24px_60px_rgba(0,0,0,0.24)]">
+      <div className="w-full max-w-lg rounded-(--r-card) border border-(--line) bg-(--surface) p-6 sm:p-7 shadow-[0_24px_60px_rgba(0,0,0,0.24)]">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#385eaa]">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-(--brand)">
               Client Presentation Link
             </span>
-            <h2 id="share-modal-title" className="mt-1 text-xl font-semibold tracking-tight text-[#131313]">
+            <h2 id="share-modal-title" className="mt-1 text-xl font-semibold tracking-tight text-(--ink)">
               Share {product.product_name}
             </h2>
-            <p className="mt-0.5 text-xs text-[#767676] tabular-nums">
+            <p className="mt-0.5 text-xs text-(--ink-2) tabular-nums">
               {product.product_id} · {formatDimensionsSummary(product.dimensions, product.display_unit)}
             </p>
           </div>
@@ -127,7 +127,7 @@ export function ShareModal({ product, onClose }: ShareModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close share dialog"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DDDDDD] text-[#767676] hover:border-[#131313] hover:text-[#131313] transition-colors cursor-pointer"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-(--line) text-(--ink-2) hover:border-(--ink) hover:text-(--ink) transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -135,7 +135,7 @@ export function ShareModal({ product, onClose }: ShareModalProps) {
 
         {/* Shareable URL + Copy */}
         <div className="mt-5">
-          <label htmlFor="share-product-url" className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#131313]">
+          <label htmlFor="share-product-url" className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-(--ink)">
             Unique Client URL
           </label>
           <div className="mt-2 flex items-center gap-2">
@@ -145,12 +145,12 @@ export function ShareModal({ product, onClose }: ShareModalProps) {
               readOnly
               value={shareUrl}
               onFocus={(e) => e.target.select()}
-              className="w-full rounded-[8px] border border-[#CCCCCC] bg-[#F5F5F5] px-3.5 py-2.5 text-xs text-[#131313] focus:border-[#131313] focus:bg-white focus:outline-none"
+              className="w-full rounded-[8px] border border-(--line-2) bg-(--surface-2) px-3.5 py-2.5 text-xs text-(--ink) focus:border-(--ink) focus:bg-(--surface) focus:outline-none"
             />
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#131313] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.06em] text-white hover:bg-[#385eaa] transition-colors cursor-pointer"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-(--ink) px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.06em] text-(--on-ink) hover:bg-(--brand) hover:text-white transition-colors cursor-pointer"
             >
               {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? 'Copied' : 'Copy'}</span>
@@ -159,24 +159,24 @@ export function ShareModal({ product, onClose }: ShareModalProps) {
         </div>
 
         {/* QR Code */}
-        <div className="mt-5 flex flex-col sm:flex-row items-center gap-5 rounded-[14px] border border-[#DDDDDD] bg-[#F5F5F5] p-4">
+        <div className="mt-5 flex flex-col sm:flex-row items-center gap-5 rounded-[14px] border border-(--line) bg-(--surface-2) p-4">
           <div className="shrink-0 rounded-[12px] border border-[#DDDDDD] bg-white p-2.5 shadow-xs">
             {qrDataUrl ? (
               <img src={qrDataUrl} alt={`QR Code for ${product.product_id}`} className="h-36 w-36" />
             ) : (
-              <div className="h-36 w-36 animate-pulse rounded bg-[#EBEBEB]" />
+              <div className="h-36 w-36 animate-pulse rounded bg-(--surface-2)" />
             )}
           </div>
           <div className="flex-1 text-center sm:text-left">
-            <h3 className="text-sm font-semibold text-[#131313]">Mobile AR QR Code</h3>
-            <p className="mt-1 text-xs leading-relaxed text-[#767676]">
+            <h3 className="text-sm font-semibold text-(--ink)">Mobile AR QR Code</h3>
+            <p className="mt-1 text-xs leading-relaxed text-(--ink-2)">
               Clients scan this code with their phone camera to open the product directly in 3D &amp; Actual-Size AR without installing an app.
             </p>
             <div className="mt-3.5 flex flex-wrap items-center justify-center sm:justify-start gap-2">
               <button
                 type="button"
                 onClick={handleDownloadQr}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#CCCCCC] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#131313] hover:border-[#131313] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-(--line-2) bg-(--surface) px-3.5 py-1.5 text-xs font-semibold text-(--ink) hover:border-(--ink) transition-colors cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Download QR</span>
@@ -185,7 +185,7 @@ export function ShareModal({ product, onClose }: ShareModalProps) {
                 <button
                   type="button"
                   onClick={handleNativeShare}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#CCCCCC] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#131313] hover:border-[#131313] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-(--line-2) bg-(--surface) px-3.5 py-1.5 text-xs font-semibold text-(--ink) hover:border-(--ink) transition-colors cursor-pointer"
                 >
                   <Share2 className="w-3.5 h-3.5" />
                   <span>Native Share</span>
@@ -196,15 +196,15 @@ export function ShareModal({ product, onClose }: ShareModalProps) {
         </div>
 
         {/* Client Page Preview Link */}
-        <div className="mt-5 flex items-center justify-between border-t border-[#DDDDDD] pt-4">
-          <span className="text-xs text-[#767676]">
+        <div className="mt-5 flex items-center justify-between border-t border-(--line) pt-4">
+          <span className="text-xs text-(--ink-2)">
             {product.published ? 'Published & visible to clients' : 'Draft — publish before sharing externally'}
           </span>
           <a
             href={`#/product/${encodeURIComponent(product.product_id)}`}
             target="_blank"
             rel="noreferrer"
-            className="leroc-underline-btn text-xs font-semibold uppercase tracking-[0.06em] text-[#131313] hover:text-[#385eaa]"
+            className="leroc-underline-btn text-xs font-semibold uppercase tracking-[0.06em] text-(--ink) hover:text-(--brand)"
           >
             <span>Open Client Preview</span>
             <ExternalLink className="w-3.5 h-3.5" />

@@ -4,11 +4,11 @@ interface BrandMarkProps {
 }
 
 export function BrandMark({ compact = false, variant = 'dark' }: BrandMarkProps) {
-  const textColor = variant === 'light' ? 'text-white' : 'text-[#131313]';
+  const textColor = variant === 'light' ? 'text-white' : 'text-(--ink)';
 
   return (
-    <span className="inline-flex items-center gap-3 select-none">
-      <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-[#131313] text-white ring-1 ring-black/10">
+    <span className="inline-flex items-center gap-2.5 sm:gap-3 select-none">
+      <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#131313] text-white ring-1 ring-black/10">
         <svg viewBox="0 0 32 32" className="h-5 w-5" fill="none">
           <defs>
             <linearGradient id="leroc-swirl" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
@@ -41,7 +41,7 @@ export function BrandMark({ compact = false, variant = 'dark' }: BrandMarkProps)
         </svg>
       </span>
       {!compact && (
-        <span className={`text-[15px] font-bold uppercase tracking-[0.14em] ${textColor}`}>
+        <span className={`whitespace-nowrap text-[13px] font-bold uppercase tracking-[0.1em] sm:text-[15px] sm:tracking-[0.14em] ${textColor}`}>
           PRODUCT SPACE
         </span>
       )}
